@@ -1,0 +1,153 @@
+dpi_budget_estimation_agentic
+├── agents
+│   ├── __init__.py
+│   ├── base_agent.py
+│   ├── classification.py
+│   ├── data_acquisition.py
+│   ├── quality_assurance.py
+│   ├── reconciliation.py
+│   └── statistical_modeling.py
+├── checkpoints
+│   ├── workflow.db
+│   ├── workflow.db-shm
+│   └── workflow.db-wal
+├── CITATION.cff
+├── concatenated_files.txt
+├── config
+│   ├── __init__.py
+│   ├── model_config.py
+│   └── settings.py
+├── data
+│   ├── outputs
+│   │   ├── black_budget_estimates_fy2019_2025.json
+│   │   └── black_budget_estimates.json
+│   ├── processed
+│   │   └── classification_cache
+│   │       ├── cache_index.json
+│   │       └── classifications.pkl
+│   └── raw
+│       ├── dod_r1_fy2019_parsed.json
+│       ├── dod_r1_fy2019.pdf
+│       ├── dod_r1_fy2019.xlsx
+│       ├── dod_r1_fy2020_parsed.json
+│       ├── dod_r1_fy2020.pdf
+│       ├── dod_r1_fy2021.pdf
+│       ├── dod_r1_fy2022.pdf
+│       ├── dod_r1_fy2022.xlsx
+│       ├── dod_r1_fy2023.xlsx
+│       ├── dod_r1_fy2024.xlsx
+│       └── dod_r1_fy2025.xlsx
+├── intelligence_budget_agentic_files
+│   └── libs
+│       ├── bootstrap
+│       │   ├── bootstrap-81267100e462c21b3d6c0d5bf76a3417.min.css
+│       │   ├── bootstrap-icons.css
+│       │   ├── bootstrap-icons.woff
+│       │   └── bootstrap.min.js
+│       ├── clipboard
+│       │   └── clipboard.min.js
+│       └── quarto-html
+│           ├── anchor.min.js
+│           ├── popper.min.js
+│           ├── quarto-syntax-highlighting-a37c72dd2dbac68997fcdc15a3622e78.css
+│           ├── quarto.js
+│           ├── tabsets
+│           │   └── tabsets.js
+│           ├── tippy.css
+│           └── tippy.umd.min.js
+├── intelligence_budget_agentic.html
+├── intelligence_budget_agentic.md
+├── logs
+│   └── workflow.log
+├── main.py
+├── OVERVIEW_files
+│   └── libs
+│       ├── bootstrap
+│       │   ├── bootstrap-81267100e462c21b3d6c0d5bf76a3417.min.css
+│       │   ├── bootstrap-icons.css
+│       │   ├── bootstrap-icons.woff
+│       │   └── bootstrap.min.js
+│       ├── clipboard
+│       │   └── clipboard.min.js
+│       └── quarto-html
+│           ├── anchor.min.js
+│           ├── popper.min.js
+│           ├── quarto-syntax-highlighting-a37c72dd2dbac68997fcdc15a3622e78.css
+│           ├── quarto.js
+│           ├── tabsets
+│           │   └── tabsets.js
+│           ├── tippy.css
+│           └── tippy.umd.min.js
+├── OVERVIEW.html
+├── OVERVIEW.md
+├── pyproject.toml
+├── README_files
+│   └── libs
+│       ├── bootstrap
+│       │   ├── bootstrap-81267100e462c21b3d6c0d5bf76a3417.min.css
+│       │   ├── bootstrap-icons.css
+│       │   ├── bootstrap-icons.woff
+│       │   └── bootstrap.min.js
+│       ├── clipboard
+│       │   └── clipboard.min.js
+│       └── quarto-html
+│           ├── anchor.min.js
+│           ├── popper.min.js
+│           ├── quarto-syntax-highlighting-a37c72dd2dbac68997fcdc15a3622e78.css
+│           ├── quarto.js
+│           ├── tabsets
+│           │   └── tabsets.js
+│           ├── tippy.css
+│           └── tippy.umd.min.js
+├── README.html
+├── README.md
+├── scripts
+│   ├── compare_excel_vs_pdf.py
+│   ├── download_r1_files.py
+│   ├── run_workflow.py
+│   ├── test_agents.py
+│   ├── test_all_data_acquisition.py
+│   ├── test_classification_agent.py
+│   ├── test_odni_scraper.py
+│   ├── test_r1_download_and_parse.py
+│   ├── test_sec_downloader.py
+│   └── test_sec_endpoint.py
+├── tools
+│   ├── __init__.py
+│   ├── analysis_tools.py
+│   ├── dod_downloader.py
+│   ├── helpers.py
+│   ├── odni_scraper.py
+│   ├── parsers
+│   │   ├── __init__.py
+│   │   ├── excel_parser.py
+│   │   ├── pdf_helpers.py
+│   │   └── pdf_parser.py
+│   ├── sec_downloader.py
+│   └── validation_tools.py
+├── uv.lock
+├── workflow
+│   ├── __init__.py
+│   ├── graph.py
+│   ├── nodes.py
+│   └── state.py
+├── WORKFLOW_AGENTS_files
+│   └── libs
+│       ├── bootstrap
+│       │   ├── bootstrap-81267100e462c21b3d6c0d5bf76a3417.min.css
+│       │   ├── bootstrap-icons.css
+│       │   ├── bootstrap-icons.woff
+│       │   └── bootstrap.min.js
+│       ├── clipboard
+│       │   └── clipboard.min.js
+│       └── quarto-html
+│           ├── anchor.min.js
+│           ├── popper.min.js
+│           ├── quarto-syntax-highlighting-a37c72dd2dbac68997fcdc15a3622e78.css
+│           ├── quarto.js
+│           ├── tabsets
+│           │   └── tabsets.js
+│           ├── tippy.css
+│           └── tippy.umd.min.js
+├── WORKFLOW_AGENTS.html
+└── WORKFLOW_AGENTS.md

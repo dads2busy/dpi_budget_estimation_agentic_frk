@@ -1,0 +1,24 @@
+# This CITATION.cff file was generated with cffinit.
+# Visit https://bit.ly/cffinit to generate yours today!
+
+cff-version: 1.2.0
+title: DPI Budget Estimation Agentic System
+message: >-
+  If you use this software, please cite it using the
+  metadata from this file.
+type: software
+authors:
+  - given-names: Aaron
+    family-names: Schroeder
+    email: ads7fg@virginia.edu
+    affiliation: University of Virginia
+    orcid: 'https://orcid.org/0000-0003-4372-2241'
+  - given-names: Dustin
+    family-names: Machi
+    email: dm8qs@virginia.edu
+    affiliation: University of Virginia
+  - given-names: Brian
+    family-names: Klahn
+    email: bdk2pp@virginia.edu
+    affiliation: University of Virginia
+

@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>overview</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="OVERVIEW_files/libs/clipboard/clipboard.min.js"></script>
+<script src="OVERVIEW_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="OVERVIEW_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="OVERVIEW_files/libs/quarto-html/popper.min.js"></script>
+<script src="OVERVIEW_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="OVERVIEW_files/libs/quarto-html/anchor.min.js"></script>
+<link href="OVERVIEW_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="OVERVIEW_files/libs/quarto-html/quarto-syntax-highlighting-a37c72dd2dbac68997fcdc15a3622e78.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="OVERVIEW_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="OVERVIEW_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="OVERVIEW_files/libs/bootstrap/bootstrap-81267100e462c21b3d6c0d5bf76a3417.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+
+
+
+<section id="workflow-explained-intelligence-budget-estimation" class="level3">
+<h3 class="anchored" data-anchor-id="workflow-explained-intelligence-budget-estimation">Workflow Explained: Intelligence Budget Estimation</h3>
+<p>What happens when you run this system, node by node.</p>
+<section id="the-big-picture" class="level4">
+<h4 class="anchored" data-anchor-id="the-big-picture">The Big Picture</h4>
+<p>Imagine we’re trying to figure out how much money the U.S. government spends on secret intelligence programs. The government publishes a total number (e.g., “$72 billion for intelligence”), but they don’t tell you exactly where all that money goes. Using the Top-Down Reconciliation methodology, our job is to:</p>
+<ol type="1">
+<li>Find all the budget line items you CAN see in public documents</li>
+<li>Add them up</li>
+<li>Subtract from the total</li>
+<li>The difference = the “black budget” (secret programs)</li>
+</ol>
+<p>This workflow automates that entire process using AI agents. Think of it like a factory assembly line, where each station does one specific job, and the product gets passed from station to station.</p>
+<hr>
+</section>
+<section id="the-workflow-a-journey-through-5-stations" class="level4">
+<h4 class="anchored" data-anchor-id="the-workflow-a-journey-through-5-stations">The Workflow: A Journey Through 5 Stations</h4>
+<pre><code>START → Data Collection → Classification → Reconciliation → Statistical Modeling → Final Report → END
+         (15% complete)   (40% complete)  (65% complete)   (85% complete)       (100% complete)</code></pre>
+<hr>
+</section>
+<section id="node-1-data-acquisition-the-collector" class="level4">
+<h4 class="anchored" data-anchor-id="node-1-data-acquisition-the-collector">Node 1: Data Acquisition (The Collector)</h4>
+<p><strong>What it does</strong>: Gathers all the raw budget documents you need.</p>
+<p><strong>The process</strong>: 1. <strong>Downloads government documents</strong>: - ODNI press releases with total intelligence spending ($72B for NIP, $29B for MIP) - DoD budget exhibits (R-1 forms) listing every defense program with funding amounts - SEC filings from defense contractors (shows which companies get secret contracts)</p>
+<ol start="2" type="1">
+<li><strong>Checks if you have everything</strong>:
+<ul>
+<li>Makes sure you have data for all 7 fiscal years (2019-2025)</li>
+<li>Validates that at least 95% of expected files are present</li>
+<li>Flags any missing or corrupted files</li>
+</ul></li>
+<li><strong>Quality check</strong> (by QA Agent):
+<ul>
+<li>“Do we have all the documents we need?”</li>
+<li>“Are the totals from ODNI matching what we expect?”</li>
+<li><strong>Decision</strong>: Pass → move to next node, or Fail → stop and fix issues</li>
+</ul></li>
+</ol>
+<p><strong>Real-world analogy</strong>: Like a research assistant going to the library and photocopying all the financial reports you need, then checking to make sure nothing is missing.</p>
+<p><strong>Current state</strong>: Uses mock data (2 sample budget accounts) since real documents aren’t downloaded yet.</p>
+<p><strong>Output</strong>: List of file paths, completeness scores, quality gate: ✅ PASSED</p>
+<hr>
+</section>
+<section id="node-2-classification-the-detective" class="level4">
+<h4 class="anchored" data-anchor-id="node-2-classification-the-detective">Node 2: Classification (The Detective)</h4>
+<p><strong>What it does</strong>: Reads each budget line item and decides “Is this intelligence-related or not?”</p>
+<p><strong>The process</strong>:</p>
+<section id="step-1-load-the-budget-accounts" class="level5">
+<h5 class="anchored" data-anchor-id="step-1-load-the-budget-accounts">Step 1: Load the Budget Accounts</h5>
+<pre><code>Account 1: "Space-Based Reconnaissance Program" - $2.5 billion
+Account 2: "General Support Infrastructure" - $0.8 billion</code></pre>
+</section>
+<section id="step-2-for-each-account-apply-multi-tier-analysis" class="level5">
+<h5 class="anchored" data-anchor-id="step-2-for-each-account-apply-multi-tier-analysis">Step 2: For Each Account, Apply Multi-Tier Analysis</h5>
+<p><strong>Tier 1 - Is it an IC agency?</strong> - Check if it’s CIA, NSA, NGA, NRO, DIA, or ODNI - If YES → automatically classify as intelligence (High confidence) - Account 1: Not a direct IC agency → move to Tier 2</p>
+<p><strong>Tier 2 - Check the budget code</strong> - Look at Budget Activity code - Account 1: “6.3” → this is CLASSIFIED R&amp;D → likely intelligence - Keep score: +1 point for intelligence</p>
+<p><strong>Tier 3 - Keyword analysis</strong> - Search description for intelligence keywords - Account 1: Contains “Reconnaissance”, “IMINT”, “Classified” → +1 point for intelligence - Account 2: Contains “Facilities maintenance”, “General operations” → -1 point (not intelligence)</p>
+<p><strong>Tier 4 - LLM reasoning</strong> - Ask the 72B model: “Based on everything above, is this intelligence?” - Account 1: “Yes, space-based reconnaissance is a core intelligence mission” → ✅ Intelligence - Account 2: “No, this is general facilities support” → ❌ Not intelligence</p>
+</section>
+<section id="step-3-create-the-classification-result" class="level5">
+<h5 class="anchored" data-anchor-id="step-3-create-the-classification-result">Step 3: Create the Classification Result</h5>
+<p>For Account 1:</p>
+<pre><code>Intelligence Flag: Y (Yes)
+Confidence: High
+Tiers that triggered: [Tier 2, Tier 3, Tier 4]
+Justification: "Classified space-based reconnaissance aligns with NGA/NRO missions. 
+               Budget Activity 6.3 indicates classified R&amp;D."
+Review Flag: false (doesn't need human review)</code></pre>
+<p>For Account 2:</p>
+<pre><code>Intelligence Flag: N (No)
+Confidence: High
+Tiers that triggered: [Tier 4]
+Justification: "General facilities maintenance is a standard support function 
+               without intelligence mission nexus."
+Review Flag: false</code></pre>
+</section>
+<section id="step-4-quality-check-by-qa-agent" class="level5">
+<h5 class="anchored" data-anchor-id="step-4-quality-check-by-qa-agent">Step 4: Quality Check (by QA Agent)</h5>
+<ul>
+<li><strong>Confidence distribution</strong>: Are at least 70% of accounts classified with High or Medium confidence?
+<ul>
+<li>Current: 100% High confidence ✅</li>
+</ul></li>
+<li><strong>Aggregate sanity</strong>: Do identified accounts represent 30-70% of total disclosed budget?
+<ul>
+<li>Current: $2.5B / $101.7B = 2.5% (seems low but acceptable for demo)</li>
+</ul></li>
+<li><strong>Ambiguity rate</strong>: Are fewer than 15% flagged for human review?
+<ul>
+<li>Current: 0% ✅</li>
+</ul></li>
+</ul>
+<p><strong>Decision</strong>: All checks passed → ✅ PROCEED</p>
+<p><strong>Real-world analogy</strong>: Like having a team of expert analysts read through thousands of budget line items and decide which ones are secret spy programs vs.&nbsp;regular military stuff.</p>
+<p><strong>Output</strong>: List of classified accounts with intelligence flags, confidence scores, and justifications.</p>
+<hr>
+</section>
+</section>
+<section id="node-3-reconciliation-the-accountant" class="level4">
+<h4 class="anchored" data-anchor-id="node-3-reconciliation-the-accountant">Node 3: Reconciliation (The Accountant)</h4>
+<p><strong>What it does</strong>: Calculates how much money is in programs you CAN’T see by subtracting what you CAN see from the disclosed total.</p>
+<p><strong>The process</strong>:</p>
+<section id="step-1-start-with-the-disclosed-totals" class="level5">
+<h5 class="anchored" data-anchor-id="step-1-start-with-the-disclosed-totals">Step 1: Start with the Disclosed Totals</h5>
+<pre><code>Government says:
+- National Intelligence Program (NIP): $72.4 billion
+- Military Intelligence Program (MIP): $29.3 billion
+- TOTAL DISCLOSED: $101.7 billion</code></pre>
+</section>
+<section id="step-2-add-up-all-identified-accounts" class="level5">
+<h5 class="anchored" data-anchor-id="step-2-add-up-all-identified-accounts">Step 2: Add Up All Identified Accounts</h5>
+<pre><code>From classification, we found accounts marked as intelligence:
+- PE_0203328C (Space Recon): $2.5 billion
+- [In real version, there would be hundreds more]
+
+TOTAL IDENTIFIED: $2.5 billion</code></pre>
+</section>
+<section id="step-3-remove-double-counting" class="level5">
+<h5 class="anchored" data-anchor-id="step-3-remove-double-counting">Step 3: Remove Double-Counting</h5>
+<p>Some accounts might appear in BOTH NIP and MIP. For example: - NSA gets $10B from NIP - NSA also gets $2B from MIP for military support - We don’t want to count NSA twice!</p>
+<p><strong>Deduplication logic</strong>:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> account appears <span class="kw">in</span> both NIP <span class="kw">and</span> MIP:</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    keep it only once</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    subtract the duplicate amount</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Currently: No duplicates detected</p>
+<pre><code>DEDUPLICATION: $0 billion
+IDENTIFIED (deduplicated): $2.5 billion</code></pre>
+</section>
+<section id="step-4-adjust-for-reprogramming" class="level5">
+<h5 class="anchored" data-anchor-id="step-4-adjust-for-reprogramming">Step 4: Adjust for Reprogramming</h5>
+<p>Sometimes Congress moves money between accounts mid-year (DD-1415 forms). Need to track these:</p>
+<pre><code>If $500M was moved FROM intelligence TO non-intelligence:
+    Add $500M back to our estimate
+
+If $300M was moved FROM non-intelligence TO intelligence:
+    Subtract $300M from our estimate</code></pre>
+<p>Currently: No reprogramming actions</p>
+<pre><code>REPROGRAMMING NET: $0 billion</code></pre>
+</section>
+<section id="step-5-calculate-the-residual-the-answer" class="level5">
+<h5 class="anchored" data-anchor-id="step-5-calculate-the-residual-the-answer">Step 5: Calculate the Residual (THE ANSWER!)</h5>
+<pre><code>BLACK BUDGET RESIDUAL = Total Disclosed - Identified (deduplicated) + Reprogramming
+
+                      = $101.7B - $2.5B + $0
+                      
+                      = $99.2 billion
+
+COVERAGE RATIO = Identified / Total = $2.5B / $101.7B = 2.5%</code></pre>
+<p><strong>What this means</strong>: Out of $101.7 billion in disclosed intelligence spending, we can only identify $2.5 billion in public documents. The remaining ~$99 billion is in programs we can’t see (the “black budget”).</p>
+</section>
+<section id="step-6-validate-the-numbers" class="level5">
+<h5 class="anchored" data-anchor-id="step-6-validate-the-numbers">Step 6: Validate the Numbers</h5>
+<p><strong>Accounting identity check</strong>:</p>
+<pre><code>NIP + MIP = Identified + Residual
+$101.7B = $2.5B + $99.2B ✅</code></pre>
+<p><strong>Plausibility check</strong>: - Residual should be 40-70% of total (historical norm) - Current: 97.5% (seems high, but okay for demo with limited data)</p>
+</section>
+<section id="step-7-quality-check-by-qa-agent" class="level5">
+<h5 class="anchored" data-anchor-id="step-7-quality-check-by-qa-agent">Step 7: Quality Check (by QA Agent)</h5>
+<ul>
+<li>✅ Accounting identity holds within ±$0.01B</li>
+<li>⚠️ Residual 97.5% is outside typical 40-70% range (flagged but not blocking)</li>
+</ul>
+<p><strong>Decision</strong>: Core accounting is correct → ✅ PROCEED</p>
+<p><strong>Real-world analogy</strong>: Like balancing a checkbook, but in reverse. You know the total amount spent, you can see some of the charges, and you’re trying to figure out what the hidden charges must add up to.</p>
+<p><strong>Output</strong>: Reconciliation results for FY2024 (and would be for all 7 years in full version) with residual estimates.</p>
+<hr>
+</section>
+</section>
+<section id="node-4-statistical-modeling-the-forecaster" class="level4">
+<h4 class="anchored" data-anchor-id="node-4-statistical-modeling-the-forecaster">Node 4: Statistical Modeling (The Forecaster)</h4>
+<p><strong>What it does</strong>: Uses math to understand patterns in the black budget over time and make predictions.</p>
+<p><strong>The process</strong>:</p>
+<section id="step-1-prepare-the-data" class="level5">
+<h5 class="anchored" data-anchor-id="step-1-prepare-the-data">Step 1: Prepare the Data</h5>
+<p>We now have residual black budget estimates for 7 years:</p>
+<pre><code>Year  | Residual | Defense Budget | Threat Index
+------|----------|----------------|-------------
+2019  | $58.3B   | $700B          | 0.20
+2020  | $60.1B   | $721B          | 0.30
+2021  | $61.8B   | $741B          | 0.35
+2022  | $62.5B   | $777B          | 0.32
+2023  | $64.2B   | $816B          | 0.36
+2024  | $63.3B   | $842B          | 0.40
+2025  | $65.7B   | $865B          | 0.38</code></pre>
+</section>
+<section id="step-2-run-ols-regression" class="level5">
+<h5 class="anchored" data-anchor-id="step-2-run-ols-regression">Step 2: Run OLS Regression</h5>
+<p><strong>Goal</strong>: Find the mathematical relationship between the black budget and other factors.</p>
+<p><strong>The model</strong>:</p>
+<pre><code>Black Budget = β₀ + β₁(Defense Budget) + β₂(Threat Index) + error
+
+Where:
+- β₀ (intercept) = baseline black budget
+- β₁ = how much black budget increases per $1B in defense spending
+- β₂ = how much black budget increases when threats increase</code></pre>
+<p><strong>Python does the math</strong> (using statsmodels):</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> [[<span class="dv">700</span>, <span class="fl">0.20</span>], [<span class="dv">721</span>, <span class="fl">0.30</span>], ...]  <span class="co"># Predictors</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> [<span class="fl">58.3</span>, <span class="fl">60.1</span>, ...]                <span class="co"># Black budget</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> sm.OLS(y, X).fit()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="step-3-interpret-the-results" class="level5">
+<h5 class="anchored" data-anchor-id="step-3-interpret-the-results">Step 3: Interpret the Results</h5>
+<p><strong>Coefficients</strong> (example):</p>
+<pre><code>Intercept (β₀): $45.2B         → Base black budget if everything else was zero
+Defense Budget (β₁): 0.019     → For every $1B increase in defense, black budget goes up $19M
+Threat Index (β₂): $12.5B      → When threat level increases by 0.1, black budget goes up $1.25B</code></pre>
+<p><strong>Model fit</strong>:</p>
+<pre><code>R² = 0.81                      → Model explains 81% of variation (pretty good!)
+MAPE = 11.7%                   → On average, predictions are within 12% of actual
+Durbin-Watson = 1.88           → No problematic autocorrelation (good!)</code></pre>
+</section>
+<section id="step-4-make-predictions" class="level5">
+<h5 class="anchored" data-anchor-id="step-4-make-predictions">Step 4: Make Predictions</h5>
+<p>For each year, the model predicts:</p>
+<pre><code>2024 predicted: $63.1B
+2024 actual: $63.3B
+Difference: $0.2B (very close!)
+
+Model confidence: 85%-115% range
+2024 estimate: $63.3B
+  - Lower bound: $53.8B (85% of estimate)
+  - Upper bound: $72.8B (115% of estimate)</code></pre>
+</section>
+<section id="step-5-have-the-ai-explain-it-in-plain-english" class="level5">
+<h5 class="anchored" data-anchor-id="step-5-have-the-ai-explain-it-in-plain-english">Step 5: Have the AI Explain It in Plain English</h5>
+<p>The Statistical Modeling Agent summarizes:</p>
+<pre><code>"OLS regression of residual black budgets on defense spending and threat indices 
+yields R²=0.81, indicating a strong fit. MAPE of 11.7% suggests predictions are 
+reasonably accurate. Durbin-Watson statistic of 1.88 indicates no significant 
+autocorrelation. Model limitations include small sample size (n=7) and potential 
+omitted variables (technological breakthroughs, policy changes)."</code></pre>
+</section>
+<section id="step-6-quality-check-by-qa-agent" class="level5">
+<h5 class="anchored" data-anchor-id="step-6-quality-check-by-qa-agent">Step 6: Quality Check (by QA Agent)</h5>
+<ul>
+<li>✅ R² = 0.81 &gt; 0.50 threshold (good model fit)</li>
+<li>✅ MAPE = 11.7% &lt; 20% threshold (accurate predictions)</li>
+<li>✅ Durbin-Watson = 1.88 is between 1.5-2.5 (no autocorrelation issues)</li>
+</ul>
+<p><strong>Decision</strong>: Model is statistically sound → ✅ PROCEED</p>
+<p><strong>Real-world analogy</strong>: Like a weather forecaster using historical data to predict future weather. The model finds patterns in how the black budget changes over time and uses those patterns to estimate future budgets.</p>
+<p><strong>Output</strong>: Regression model with coefficients, diagnostics (R², MAPE), predictions with confidence intervals.</p>
+<hr>
+</section>
+</section>
+<section id="node-5-final-report-the-publisher" class="level4">
+<h4 class="anchored" data-anchor-id="node-5-final-report-the-publisher">Node 5: Final Report (The Publisher)</h4>
+<p><strong>What it does</strong>: Packages everything up into a nice JSON file you can use.</p>
+<p><strong>The process</strong>:</p>
+<section id="step-1-compile-the-estimates" class="level5">
+<h5 class="anchored" data-anchor-id="step-1-compile-the-estimates">Step 1: Compile the Estimates</h5>
+<p>Gather black budget estimates for all years:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"2019"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"estimate"</span><span class="fu">:</span> <span class="fl">58.3</span><span class="fu">,</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"ci_lower"</span><span class="fu">:</span> <span class="fl">49.555</span><span class="fu">,</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"ci_upper"</span><span class="fu">:</span> <span class="fl">67.045</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"2020"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"estimate"</span><span class="fu">:</span> <span class="fl">60.1</span><span class="fu">,</span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"ci_lower"</span><span class="fu">:</span> <span class="fl">51.085</span><span class="fu">,</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"ci_upper"</span><span class="fu">:</span> <span class="fl">69.115</span></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>  <span class="er">...</span></span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"2025"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"estimate"</span><span class="fu">:</span> <span class="fl">65.7</span><span class="fu">,</span></span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"ci_lower"</span><span class="fu">:</span> <span class="fl">55.845</span><span class="fu">,</span></span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"ci_upper"</span><span class="fu">:</span> <span class="fl">75.555</span></span>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="step-2-add-model-details" class="level5">
+<h5 class="anchored" data-anchor-id="step-2-add-model-details">Step 2: Add Model Details</h5>
+<div class="sourceCode" id="cb21"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"regression_model"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"coefficients"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"const"</span><span class="fu">:</span> <span class="fl">45.2</span><span class="fu">,</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"defense_budget"</span><span class="fu">:</span> <span class="fl">0.019</span><span class="fu">,</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"threat_index"</span><span class="fu">:</span> <span class="fl">12.5</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">},</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"r_squared"</span><span class="fu">:</span> <span class="fl">0.81</span><span class="fu">,</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"adjusted_r_squared"</span><span class="fu">:</span> <span class="fl">0.76</span><span class="fu">,</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"mape"</span><span class="fu">:</span> <span class="fl">11.7</span><span class="fu">,</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"durbin_watson"</span><span class="fu">:</span> <span class="fl">1.88</span></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="step-3-record-quality-gates" class="level5">
+<h5 class="anchored" data-anchor-id="step-3-record-quality-gates">Step 3: Record Quality Gates</h5>
+<p>Track which stages passed validation:</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"quality_gates"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"data_acquisition"</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"classification"</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"reconciliation"</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"statistical_modeling"</span><span class="fu">:</span> <span class="kw">true</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="step-4-add-metadata" class="level5">
+<h5 class="anchored" data-anchor-id="step-4-add-metadata">Step 4: Add Metadata</h5>
+<div class="sourceCode" id="cb23"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"metadata"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"thread_id"</span><span class="fu">:</span> <span class="st">"run_a3f72c81"</span><span class="fu">,</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"timestamp"</span><span class="fu">:</span> <span class="st">"2025-11-05T19:11:45Z"</span><span class="fu">,</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"fiscal_years"</span><span class="fu">:</span> <span class="ot">[</span><span class="dv">2019</span><span class="ot">,</span> <span class="dv">2020</span><span class="ot">,</span> <span class="dv">2021</span><span class="ot">,</span> <span class="dv">2022</span><span class="ot">,</span> <span class="dv">2023</span><span class="ot">,</span> <span class="dv">2024</span><span class="ot">,</span> <span class="dv">2025</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"models_used"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"classification"</span><span class="fu">:</span> <span class="st">"qwen2.5:72b"</span><span class="fu">,</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"data_acquisition"</span><span class="fu">:</span> <span class="st">"qwen2.5-coder:32b"</span><span class="fu">,</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"qa"</span><span class="fu">:</span> <span class="st">"glm4:9b"</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="step-5-save-to-file" class="level5">
+<h5 class="anchored" data-anchor-id="step-5-save-to-file">Step 5: Save to File</h5>
+<div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>output_file <span class="op">=</span> <span class="st">"data/outputs/black_budget_estimates_fy2019_2025.json"</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(output_file, <span class="st">'w'</span>) <span class="im">as</span> f:</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    json.dump(report, f, indent<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>logger.info(<span class="ss">f"Saved: </span><span class="sc">{</span>output_file<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="step-6-log-summary" class="level5">
+<h5 class="anchored" data-anchor-id="step-6-log-summary">Step 6: Log Summary</h5>
+<p>Print a nice summary to the console:</p>
+<pre><code>============================================================
+FINAL BLACK BUDGET ESTIMATES (FY2019-2025)
+============================================================
+
+FY2019: $58.3B (95% CI: $49.6B - $67.0B)
+FY2020: $60.1B (95% CI: $51.1B - $69.1B)
+FY2021: $61.8B (95% CI: $52.5B - $71.1B)
+FY2022: $62.5B (95% CI: $53.1B - $71.9B)
+FY2023: $64.2B (95% CI: $54.6B - $73.8B)
+FY2024: $63.3B (95% CI: $53.8B - $72.8B)
+FY2025: $65.7B (95% CI: $55.8B - $75.6B)
+
+Model Diagnostics:
+  R²: 0.81
+  MAPE: 11.7%
+  Durbin-Watson: 1.88
+
+Quality Gates:
+  ✓ Data Acquisition: PASSED
+  ✓ Classification: PASSED
+  ✓ Reconciliation: PASSED
+  ✓ Statistical Modeling: PASSED
+
+Workflow completed successfully!</code></pre>
+<p><strong>Real-world analogy</strong>: Like a consultant delivering their final report - all the analysis is done, now package it up professionally so stakeholders can understand and use it.</p>
+<p><strong>Output</strong>: JSON file saved to disk, console summary printed, workflow marked as 100% complete.</p>
+<hr>
+</section>
+</section>
+<section id="behind-the-scenes-state-management" class="level4">
+<h4 class="anchored" data-anchor-id="behind-the-scenes-state-management">Behind the Scenes: State Management</h4>
+<p>Throughout this entire process, LangGraph maintains a <strong>shared state</strong> that gets passed from node to node:</p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>State after Data Acquisition:</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"thread_id"</span>: <span class="st">"run_a3f72c81"</span>,</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"current_stage"</span>: <span class="st">"data_acquisition_complete"</span>,</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"progress_pct"</span>: <span class="fl">15.0</span>,</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"raw_data_files"</span>: [<span class="st">"data/raw/odni_fy2024.html"</span>, ...],</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"quality_gates_passed"</span>: {<span class="st">"data_acquisition"</span>: true}</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>State after Classification:</span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>  <span class="st">"thread_id"</span>: <span class="st">"run_a3f72c81"</span>,</span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>  <span class="st">"current_stage"</span>: <span class="st">"classification_complete"</span>,</span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>  <span class="st">"progress_pct"</span>: <span class="fl">40.0</span>,</span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>  <span class="st">"raw_data_files"</span>: [<span class="st">"data/raw/odni_fy2024.html"</span>, ...],  <span class="co"># Still there!</span></span>
+<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a>  <span class="st">"classified_accounts"</span>: [BudgetAccount(...), ...],       <span class="co"># Added!</span></span>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a>  <span class="st">"quality_gates_passed"</span>: {</span>
+<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">"data_acquisition"</span>: true,</span>
+<span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"classification"</span>: true                                <span class="co"># Added!</span></span>
+<span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb26-22"><a href="#cb26-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-23"><a href="#cb26-23" aria-hidden="true" tabindex="-1"></a>... <span class="kw">and</span> so on</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><strong>Key points</strong>: - Each node ADDS to the state (doesn’t replace it) - If the workflow crashes, LangGraph saves the state to SQLite - You can resume from exactly where it left off - Multiple workflows can run in parallel with different thread IDs</p>
+<hr>
+</section>
+<section id="error-handling" class="level4">
+<h4 class="anchored" data-anchor-id="error-handling">Error Handling</h4>
+<p>At each node, if something goes wrong:</p>
+<ol type="1">
+<li><strong>Agent error</strong>: Automatically retries up to 3 times</li>
+<li><strong>Quality gate failure</strong>: Workflow stops, logs the issue</li>
+<li><strong>Crash</strong>: State saved to checkpoint, can resume later</li>
+</ol>
+<p>Example:</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># If classification fails</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> classification_agent.classify_account(...)</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> e:</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>    logger.error(<span class="ss">f"Classification failed: </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>    state[<span class="st">"errors"</span>].append({</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">"stage"</span>: <span class="st">"classification"</span>,</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">"account_id"</span>: account_id,</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">"error"</span>: <span class="bu">str</span>(e)</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>    state[<span class="st">"retry_count"</span>] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> state[<span class="st">"retry_count"</span>] <span class="op">&lt;</span> <span class="dv">3</span>:</span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Retry</span></span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Give up, move to next account</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<hr>
+</section>
+<section id="summary-the-journey-in-one-sentence-per-node" class="level4">
+<h4 class="anchored" data-anchor-id="summary-the-journey-in-one-sentence-per-node">Summary: The Journey in One Sentence Per Node</h4>
+<ol type="1">
+<li><strong>Data Acquisition</strong>: “Go get all the budget documents we need”</li>
+<li><strong>Classification</strong>: “Read every budget line and decide if it’s intelligence-related”</li>
+<li><strong>Reconciliation</strong>: “Add up what we can see and subtract from the total to find what we can’t see”</li>
+<li><strong>Statistical Modeling</strong>: “Find patterns in the numbers to understand trends and make predictions”</li>
+<li><strong>Final Report</strong>: “Package everything into a nice report file”</li>
+</ol>
+<p><strong>The magic</strong>: Each node uses specialized AI agents to do the heavy lifting, with quality checks at every step to make sure the analysis is sound. The result is a fully automated intelligence budget estimation system that would normally take a team of analysts weeks to complete!</p>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

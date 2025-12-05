@@ -1,0 +1,2667 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>readme</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="README_files/libs/clipboard/clipboard.min.js"></script>
+<script src="README_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="README_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="README_files/libs/quarto-html/popper.min.js"></script>
+<script src="README_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="README_files/libs/quarto-html/anchor.min.js"></script>
+<link href="README_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="README_files/libs/quarto-html/quarto-syntax-highlighting-a37c72dd2dbac68997fcdc15a3622e78.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="README_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="README_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="README_files/libs/bootstrap/bootstrap-81267100e462c21b3d6c0d5bf76a3417.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+
+
+
+<section id="dpi-budget-estimation-agentic-system" class="level1">
+<h1>DPI Budget Estimation Agentic System</h1>
+<p>A multi-agent workflow system for estimating U.S. intelligence and defense “black budget” programs using Top-Down Reconciliation methodology, powered by Pydantic AI and LangGraph.</p>
+<p><strong>Status</strong>: ✅ Working proof-of-concept with mock data. Ready for real data integration.</p>
+<hr>
+<section id="table-of-contents" class="level2">
+<h2 class="anchored" data-anchor-id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#system-architecture">System Architecture</a></li>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#key-features">Key Features</a></li>
+<li><a href="#project-structure">Project Structure</a></li>
+<li><a href="#agent-architecture">Agent Architecture</a></li>
+<li><a href="#workflow-architecture">Workflow Architecture</a></li>
+<li><a href="#getting-started">Getting Started</a></li>
+<li><a href="#current-data-implementation">Current Data Implementation</a></li>
+<li><a href="#dependency-management-with-uv">Dependency Management</a></li>
+<li><a href="#configuration">Configuration</a></li>
+<li><a href="#data-management">Data Management</a></li>
+<li><a href="#workflow-execution-example">Workflow Execution Example</a></li>
+<li><a href="#advanced-usage">Advanced Usage</a></li>
+<li><a href="#known-issues">Known Issues</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#performance-notes">Performance Notes</a></li>
+<li><a href="#future-enhancements">Future Enhancements</a></li>
+<li><a href="#contributing">Contributing</a></li>
+</ul>
+<hr>
+</section>
+<section id="system-architecture" class="level2">
+<h2 class="anchored" data-anchor-id="system-architecture">System Architecture</h2>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│                         INTELLIGENCE BUDGET ESTIMATION                       │
+│                       Top-Down Reconciliation Workflow                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+                              ┌──────────────────┐
+                              │  LangGraph       │
+                              │  State Machine   │
+                              │  (graph.py)      │
+                              └────────┬─────────┘
+                                       │
+                    ┌──────────────────┴──────────────────┐
+                    │     Workflow State (state.py)       │
+                    │  -  Thread ID &amp; Progress Tracking    │
+                    │  -  Data Outputs (Pydantic Models)   │
+                    │  -  Quality Gates &amp; Error Handling   │
+                    │  -  Human-in-the-Loop Review Queue   │
+                    └──────────────────┬──────────────────┘
+                                       │
+           ┌───────────────────────────┴───────────────────────────┐
+           │                  Node Pipeline (nodes.py)             │
+           └───────────────────────────────────────────────────────┘
+                    │           │           │           │
+        ┌───────────▼─────┐ ┌──▼────────┐ ┌▼─────────┐ ┌▼──────────┐
+        │ Data Acquisition│ │Classification│ │Reconciliation│ │ Modeling │
+        │      Node       │ │    Node     │ │    Node     │ │   Node   │
+        └───────┬─────────┘ └──┬──────────┘ └┬──────────┘ └┬─────────┘
+                │              │              │             │
+                │              │              │             │
+    ┌───────────▼──────────────▼──────────────▼─────────────▼──────────┐
+    │                         Agent Layer                               │
+    │                    (BaseIntelligenceAgent)                        │
+    └───────────────────────────────────────────────────────────────────┘
+         │              │              │              │              │
+    ┌────▼────┐   ┌─────▼─────┐  ┌───▼───┐   ┌──────▼──────┐  ┌────▼────┐
+    │  Data   │   │Classification│ │  QA   │   │Reconciliation│ │Statistical│
+    │Acquisition│ │    Agent    │ │ Agent │   │    Agent    │ │  Modeling │
+    │  Agent  │   │             │ │       │   │             │ │   Agent   │
+    └────┬────┘   └─────┬───────┘ └───┬───┘   └──────┬──────┘ └────┬────┘
+         │              │              │              │             │
+         │              │              │              │             │
+    ┌────▼──────────────▼──────────────▼──────────────▼─────────────▼────┐
+    │                      Ollama LLM Backend                             │
+    │  -  qwen2.5:72b        (Classification, Reconciliation, Stat)        │
+    │  -  qwen2.5-coder:32b  (Data Extraction)                             │
+    │  -  glm4:9b            (Quality Assurance)                           │
+    └──────────────────────────────────────────────────────────────────────┘
+                                       │
+                    ┌──────────────────┴──────────────────┐
+                    │                                     │
+            ┌───────▼─────────┐               ┌──────────▼─────────┐
+            │  Data Sources   │               │   Outputs          │
+            │  -  ODNI Budget  │               │  -  JSON Reports    │
+            │  -  DoD R-1      │               │  -  Reconciliation  │
+            │  -  SEC 10-K     │               │  -  Regression      │
+            └─────────────────┘               └────────────────────┘</code></pre>
+<hr>
+</section>
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>This project implements an end-to-end agentic workflow for intelligence budget estimation that reconciles publicly disclosed National Intelligence Program (NIP) and Military Intelligence Program (MIP) totals against identified budget accounts to estimate the size of unacknowledged or classified programs. The system leverages specialized AI agents built on Pydantic AI, orchestrated through LangGraph’s state-based workflow engine with SQLite checkpointing for fault tolerance.</p>
+<p><strong>Current Implementation</strong>: The system is fully functional with mock budget data hardcoded in <code>workflow/nodes.py</code>. All agents, workflow orchestration, quality gates, and statistical modeling are operational and ready for real data integration.</p>
+<hr>
+</section>
+<section id="key-features" class="level2">
+<h2 class="anchored" data-anchor-id="key-features">Key Features</h2>
+<ul>
+<li>✅ <strong>Top-Down Reconciliation</strong>: Aligns aggregate intelligence budget disclosures with granular account-level data to estimate residual “black budget” programs</li>
+<li>✅ <strong>Multi-Agent Architecture</strong>: Five specialized agents collaborate through a stateful workflow with quality gates between stages</li>
+<li>✅ <strong>Hybrid Model Strategy</strong>: Configurable LLM assignment per agent (e.g., Qwen2.5:72b for classification, Qwen2.5-coder:32b for data extraction)</li>
+<li>✅ <strong>Structured Outputs</strong>: All agent outputs validated through Pydantic models for type safety and consistency</li>
+<li>✅ <strong>Quality Assurance Gates</strong>: Automated validation at each workflow stage with configurable thresholds</li>
+<li>✅ <strong>OLS Regression Modeling</strong>: Statistical analysis of residual budgets using defense spending and threat indices as predictors</li>
+<li>✅ <strong>Fault-Tolerant Execution</strong>: LangGraph checkpointing with SQLite enables workflow resumption after interruptions</li>
+<li>✅ <strong>Human-in-the-Loop</strong>: Supports flagging of ambiguous classifications for manual review</li>
+<li>✅ <strong>100% Local Execution</strong>: Runs entirely on-device with Ollama - no API keys or cloud dependencies required</li>
+</ul>
+<hr>
+</section>
+<section id="project-structure" class="level2">
+<h2 class="anchored" data-anchor-id="project-structure">Project Structure</h2>
+<pre><code>dpi_budget_estimation_agentic/
+├── agents/                    # AI agent implementations
+│   ├── __init__.py
+│   ├── base_agent.py         # Base agent class with Pydantic AI integration
+│   ├── classification.py     # Multi-tier semantic classifier
+│   ├── data_acquisition.py   # Document extraction agent
+│   ├── quality_assurance.py  # Validation and QA agent
+│   ├── reconciliation.py     # Budget reconciliation agent
+│   └── statistical_modeling.py # Regression summary agent
+├── config/                    # Configuration management
+│   ├── __init__.py           # Logging setup with loguru
+│   ├── model_config.py       # Ollama model configurations per agent
+│   └── settings.py           # Pydantic Settings with environment support
+├── data/                      # Data storage
+│   ├── outputs/              # Final reports and JSON exports
+│   ├── processed/            # Cleaned datasets (currently empty)
+│   └── raw/                  # Source documents (currently empty - for ODNI, DoD data)
+├── checkpoints/              # LangGraph SQLite checkpoints
+│   └── workflow.db           # Auto-created on first run
+├── logs/                      # Application logs
+│   └── workflow.log          # Rotating log file (100MB rotation)
+├── scripts/                   # Execution scripts
+│   ├── run_workflow.py       # Async workflow runner with error handling
+│   └── test_agents.py        # Pytest unit tests for agents
+├── tools/                     # Agent tools and utilities (placeholder)
+│   ├── __init__.py
+│   ├── analysis_tools.py     # Analysis functions
+│   ├── data_tools.py         # Data processing utilities
+│   └── validation_tools.py   # Validation functions
+├── workflow/                  # LangGraph workflow definition
+│   ├── __init__.py
+│   ├── graph.py              # Workflow graph with node connections
+│   ├── nodes.py              # Node implementations (data acquisition → final report)
+│   └── state.py              # Workflow state schema with Pydantic models
+├── .env                       # Environment variables (create this)
+├── .gitignore
+├── .python-version            # Python version specification (3.11)
+├── pyproject.toml            # Project dependencies and metadata (uv-managed)
+├── uv.lock                   # Dependency lockfile (auto-generated)
+└── README.md                 # This file</code></pre>
+<hr>
+</section>
+<section id="agent-architecture" class="level2">
+<h2 class="anchored" data-anchor-id="agent-architecture">Agent Architecture</h2>
+<section id="workflow-diagram" class="level3">
+<h3 class="anchored" data-anchor-id="workflow-diagram">Workflow Diagram</h3>
+</section>
+<section id="base-agent-base_agent.py" class="level3">
+<h3 class="anchored" data-anchor-id="base-agent-base_agent.py">Base Agent (<code>base_agent.py</code>)</h3>
+<p>Foundation class for all specialized agents.</p>
+<p><strong>Core Functionality</strong>: - Wraps Pydantic AI <code>Agent</code> with OpenAI-compatible models configured for Ollama - Enforces structured outputs using Pydantic models for type safety - Implements retry logic (configurable max retries) with comprehensive error logging - Supports both sync (<code>run</code>) and async (<code>run_async</code>) execution modes - JSON parsing with markdown code block extraction - Validates outputs against Pydantic schemas</p>
+<p><strong>Key Methods</strong>:</p>
+<pre><code>def run(self, prompt: str, **kwargs) -&gt; Any
+async def run_async(self, prompt: str, **kwargs) -&gt; Any</code></pre>
+<p>All specialized agents inherit from <code>BaseIntelligenceAgent</code>.</p>
+<hr>
+</section>
+<section id="data-acquisition-agent-data_acquisition.py" class="level3">
+<h3 class="anchored" data-anchor-id="data-acquisition-agent-data_acquisition.py">Data Acquisition Agent (<code>data_acquisition.py</code>)</h3>
+<p>Extracts structured financial data from unstructured budget documents.</p>
+<p><strong>Data Sources</strong> (configured in <code>settings.py</code>): - ODNI intelligence budget disclosures (NIP/MIP toplines) - DoD Comptroller R-1 exhibits (program element details) - SEC 10-K filings (contractor revenue from government programs) - OMB Historical Tables (GDP deflators for constant-dollar adjustment)</p>
+<p><strong>Extraction Capabilities</strong>: - NIP/MIP topline figures by fiscal year - Tabular budget line items from R-1 exhibits - Government revenue and classified contract mentions from 10-K filings - Total validation against known disclosure values</p>
+<p><strong>Output</strong> (<code>DataExtractionOutput</code>):</p>
+<pre><code>fiscal_year: int
+data_type: str  # "NIP_total", "MIP_total", "budget_account"
+extracted_values: dict[str, Any]
+confidence: str  # High/Medium/Low
+source_document: str</code></pre>
+<p><strong>Model</strong>: <code>qwen2.5-coder:32b</code> (optimized for structured data parsing)</p>
+<hr>
+</section>
+<section id="classification-agent-classification.py" class="level3">
+<h3 class="anchored" data-anchor-id="classification-agent-classification.py">Classification Agent (<code>classification.py</code>)</h3>
+<p>Multi-tier semantic classifier for identifying intelligence-related budget accounts.</p>
+<p><strong>Classification Tiers</strong>:</p>
+<section id="tier-1---ic-agency-attribution-high-confidence" class="level4">
+<h4 class="anchored" data-anchor-id="tier-1---ic-agency-attribution-high-confidence">Tier 1 - IC Agency Attribution (High Confidence)</h4>
+<p>Direct identification of Intelligence Community agencies: - CIA, NSA, NGA, NRO, DIA, ODNI - Service intelligence (INSCOM, MCIA, ONI, 16th AF/ISR)</p>
+</section>
+<section id="tier-2---budget-activity-codes-medium-high-confidence" class="level4">
+<h4 class="anchored" data-anchor-id="tier-2---budget-activity-codes-medium-high-confidence">Tier 2 - Budget Activity Codes (Medium-High Confidence)</h4>
+<ul>
+<li>Budget Activity 6.x (Classified R&amp;D)</li>
+<li>Known intelligence Program Elements from historical lists</li>
+</ul>
+</section>
+<section id="tier-3---semantic-keywords-medium-confidence" class="level4">
+<h4 class="anchored" data-anchor-id="tier-3---semantic-keywords-medium-confidence">Tier 3 - Semantic Keywords (Medium Confidence)</h4>
+<p>Context-aware keyword evaluation: - <strong>Direct</strong>: intelligence, reconnaissance, surveillance - <strong>Mission areas</strong>: SIGINT, GEOINT, HUMINT - <strong>Operational</strong>: special reconnaissance, classified operations</p>
+</section>
+<section id="tier-4---llm-reasoning-low-medium-confidence" class="level4">
+<h4 class="anchored" data-anchor-id="tier-4---llm-reasoning-low-medium-confidence">Tier 4 - LLM Reasoning (Low-Medium Confidence)</h4>
+<p>Chain-of-thought reasoning for edge cases: 1. What problem does this program solve? 2. Does it align with IC missions? 3. Is it clearly dual-use or general defense support?</p>
+<p><strong>Output</strong> (<code>ClassificationOutput</code>):</p>
+<pre><code>account_id: str
+intelligence_flag: Literal["Y", "N", "U"]  # Yes/No/Uncertain
+confidence_score: Literal["High", "Medium", "Low"]
+classification_tiers: list[str]  # Which tiers triggered
+justification: str  # 2-3 sentence explanation
+review_flag: bool  # True if needs human review</code></pre>
+<p><strong>Model</strong>: <code>qwen2.5:72b</code> (large model for complex semantic reasoning)</p>
+<hr>
+</section>
+</section>
+<section id="quality-assurance-agent-quality_assurance.py" class="level3">
+<h3 class="anchored" data-anchor-id="quality-assurance-agent-quality_assurance.py">Quality Assurance Agent (<code>quality_assurance.py</code>)</h3>
+<p>Validates outputs at each workflow stage against configurable thresholds.</p>
+<p><strong>Stage-Specific Validation</strong>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 29%">
+<col style="width: 44%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>Checks</th>
+<th>Thresholds</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Data Acquisition</strong></td>
+<td>Completeness, consistency, range</td>
+<td>≥95% complete, totals match</td>
+</tr>
+<tr class="even">
+<td><strong>Classification</strong></td>
+<td>Confidence distribution, aggregate sanity</td>
+<td>≥70% High+Medium, 30-70% coverage</td>
+</tr>
+<tr class="odd">
+<td><strong>Reconciliation</strong></td>
+<td>Accounting identity, residual plausibility</td>
+<td>Identity within ±$0.01B, 40-70% residual</td>
+</tr>
+<tr class="even">
+<td><strong>Statistical Modeling</strong></td>
+<td>Model fit, multicollinearity, autocorrelation</td>
+<td>R²≥0.50, VIF&lt;5, 1.5&lt;DW&lt;2.5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Output</strong> (<code>QualityReport</code>):</p>
+<pre><code>stage_name: str
+quality_score: str  # A/B/C/D/F
+completeness_pct: float
+consistency_checks: dict[str, bool]
+anomalies: list[str]  # Detected anomalies
+warnings: list[str]  # Non-critical issues
+critical_issues: list[str]  # Blocking issues
+proceed_to_next_stage: bool</code></pre>
+<p><strong>Model</strong>: <code>glm4:9b</code> (efficient model for rule-based validation)</p>
+<hr>
+</section>
+<section id="reconciliation-agent-reconciliation.py" class="level3">
+<h3 class="anchored" data-anchor-id="reconciliation-agent-reconciliation.py">Reconciliation Agent (<code>reconciliation.py</code>)</h3>
+<p>Calculates residual “black budget” through top-down reconciliation.</p>
+<p><strong>Reconciliation Formula</strong>:</p>
+<pre><code>Residual = (NIP + MIP) - Identified_deduplicated + Reprogramming_net
+
+Where:
+  NIP = National Intelligence Program (disclosed total)
+  MIP = Military Intelligence Program (disclosed total)
+  Identified_deduplicated = Sum of Y-flagged accounts after removing duplicates
+  Reprogramming_net = Net effect of fund transfers (DD-1415 actions)</code></pre>
+<p><strong>Process Flow</strong>:</p>
+<pre><code>1. Aggregate Identified Accounts
+   └─&gt; Sum all Y-flagged accounts by fiscal year
+
+2. Eliminate Double-Counting
+   ├─&gt; NIP/MIP overlaps (same agency funded by both)
+   ├─&gt; Reimbursable agreements (IC services reimbursed by DoD)
+   └─&gt; Transfer accounts (appropriated in one, transferred to another)
+
+3. Apply Reprogramming Adjustments
+   └─&gt; Calculate net effect of DD-1415 fund transfers
+
+4. Calculate Residuals
+   └─&gt; Apply reconciliation equation
+
+5. Validate
+   ├─&gt; Accounting identity: (NIP+MIP) = (Identified+Residual)
+   └─&gt; Residual plausibility: 40-70% of total</code></pre>
+<p><strong>Output</strong> (<code>ReconciliationOutput</code>):</p>
+<pre><code>fiscal_year: int
+nip_total: float
+mip_total: float
+identified_total: float
+deduplication_amount: float
+identified_deduplicated: float
+reprogramming_net: float
+residual_black_budget: float  # The estimate
+coverage_ratio: float  # Identified / (NIP+MIP)
+quality_flags: list[str]</code></pre>
+<p><strong>Model</strong>: <code>qwen2.5:72b</code> (large model for complex accounting logic)</p>
+<hr>
+</section>
+<section id="statistical-modeling-agent-statistical_modeling.py" class="level3">
+<h3 class="anchored" data-anchor-id="statistical-modeling-agent-statistical_modeling.py">Statistical Modeling Agent (<code>statistical_modeling.py</code>)</h3>
+<p>Generates plain-English summaries of OLS regression results.</p>
+<p><strong>Statistical Analysis</strong> (performed in <code>nodes.py</code> using statsmodels):</p>
+<pre><code># Model specification
+y = Residual_t
+X = [const, Defense_Budget_t, Threat_Index_t]
+
+# Estimation
+OLS with HC3 robust standard errors
+
+# Diagnostics
+- R² (coefficient of determination)
+- Adjusted R²
+- F-statistic (overall significance)
+- Durbin-Watson (autocorrelation)
+- MAPE (mean absolute percentage error)
+- VIF (multicollinearity, if multiple predictors)</code></pre>
+<p><strong>Output</strong> (<code>ModelingSummary</code>):</p>
+<pre><code>description: str  # Plain-English summary of results and limitations</code></pre>
+<p><strong>Model</strong>: <code>qwen2.5:72b</code> (for translating technical statistics to accessible language)</p>
+<hr>
+</section>
+</section>
+<section id="workflow-architecture" class="level2">
+<h2 class="anchored" data-anchor-id="workflow-architecture">Workflow Architecture</h2>
+<pre><code>┌─────────────────────────────────────────────────────────────────┐
+│                    LangGraph Workflow                           │
+└─────────────────────────────────────────────────────────────────┘
+
+┌──────────────────┐
+│ Data Acquisition │
+│      Node        │  -  Downloads ODNI/DoD documents
+│                  │  -  Validates completeness ≥95%
+└────────┬─────────┘  -  Quality Gate: Data present for all FYs
+         │
+         ▼
+┌──────────────────┐
+│  Classification  │
+│      Node        │  -  Multi-tier semantic classification
+│                  │  -  Flags ambiguous accounts for review
+└────────┬─────────┘  -  Quality Gate: ≥70% High+Medium confidence
+         │
+         ▼
+┌──────────────────┐
+│  Reconciliation  │
+│      Node        │  -  Calculates (NIP+MIP) - Identified
+│                  │  -  Eliminates double-counting
+└────────┬─────────┘  -  Quality Gate: Accounting identity holds
+         │
+         ▼
+┌──────────────────┐
+│   Statistical    │
+│   Modeling       │  -  OLS regression on residuals
+│      Node        │  -  Diagnostics: R², MAPE, DW
+└────────┬─────────┘  -  Quality Gate: R²≥0.50, MAPE≤20%
+         │
+         ▼
+┌──────────────────┐
+│  Final Report    │
+│      Node        │  -  Exports JSON with estimates
+│                  │  -  Saves to data/outputs/
+└──────────────────┘</code></pre>
+<section id="workflow-explained-intelligence-budget-estimation" class="level3">
+<h3 class="anchored" data-anchor-id="workflow-explained-intelligence-budget-estimation">Workflow Explained: Intelligence Budget Estimation</h3>
+<p>What happens when you run this system, node by node.</p>
+<section id="the-big-picture" class="level4">
+<h4 class="anchored" data-anchor-id="the-big-picture">The Big Picture</h4>
+<p>Imagine we’re trying to figure out how much money the U.S. government spends on secret intelligence programs. The government publishes a total number (e.g., “$72 billion for intelligence”), but they don’t tell you exactly where all that money goes. Using the Top-Down Reconciliation methodology, our job is to:</p>
+<ol type="1">
+<li>Find all the budget line items you CAN see in public documents</li>
+<li>Add them up</li>
+<li>Subtract from the total</li>
+<li>The difference = the “black budget” (secret programs)</li>
+</ol>
+<p>This workflow automates that entire process using AI agents. Think of it like a factory assembly line, where each station does one specific job, and the product gets passed from station to station.</p>
+<hr>
+</section>
+<section id="the-workflow-a-journey-through-5-stations" class="level4">
+<h4 class="anchored" data-anchor-id="the-workflow-a-journey-through-5-stations">The Workflow: A Journey Through 5 Stations</h4>
+<pre><code>START → Data Collection → Classification → Reconciliation → Statistical Modeling → Final Report → END
+         (15% complete)   (40% complete)  (65% complete)   (85% complete)       (100% complete)</code></pre>
+<hr>
+</section>
+<section id="node-1-data-acquisition-the-collector" class="level4">
+<h4 class="anchored" data-anchor-id="node-1-data-acquisition-the-collector">Node 1: Data Acquisition (The Collector)</h4>
+<p><strong>What it does</strong>: Gathers all the raw budget documents you need.</p>
+<p><strong>The process</strong>: 1. <strong>Downloads government documents</strong>: - ODNI press releases with total intelligence spending ($72B for NIP, $29B for MIP) - DoD budget exhibits (R-1 forms) listing every defense program with funding amounts - SEC filings from defense contractors (shows which companies get secret contracts)</p>
+<ol start="2" type="1">
+<li><strong>Checks if you have everything</strong>:
+<ul>
+<li>Makes sure you have data for all 7 fiscal years (2019-2025)</li>
+<li>Validates that at least 95% of expected files are present</li>
+<li>Flags any missing or corrupted files</li>
+</ul></li>
+<li><strong>Quality check</strong> (by QA Agent):
+<ul>
+<li>“Do we have all the documents we need?”</li>
+<li>“Are the totals from ODNI matching what we expect?”</li>
+<li><strong>Decision</strong>: Pass → move to next node, or Fail → stop and fix issues</li>
+</ul></li>
+</ol>
+<p><strong>Real-world analogy</strong>: Like a research assistant going to the library and photocopying all the financial reports you need, then checking to make sure nothing is missing.</p>
+<p><strong>Current state</strong>: Uses mock data (2 sample budget accounts) since real documents aren’t downloaded yet.</p>
+<p><strong>Output</strong>: List of file paths, completeness scores, quality gate: ✅ PASSED</p>
+<hr>
+</section>
+<section id="node-2-classification-the-detective" class="level4">
+<h4 class="anchored" data-anchor-id="node-2-classification-the-detective">Node 2: Classification (The Detective)</h4>
+<p><strong>What it does</strong>: Reads each budget line item and decides “Is this intelligence-related or not?”</p>
+<p><strong>The process</strong>:</p>
+<section id="step-1-load-the-budget-accounts" class="level5">
+<h5 class="anchored" data-anchor-id="step-1-load-the-budget-accounts">Step 1: Load the Budget Accounts</h5>
+<pre><code>Account 1: "Space-Based Reconnaissance Program" - $2.5 billion
+Account 2: "General Support Infrastructure" - $0.8 billion</code></pre>
+</section>
+<section id="step-2-for-each-account-apply-multi-tier-analysis" class="level5">
+<h5 class="anchored" data-anchor-id="step-2-for-each-account-apply-multi-tier-analysis">Step 2: For Each Account, Apply Multi-Tier Analysis</h5>
+<p><strong>Tier 1 - Is it an IC agency?</strong> - Check if it’s CIA, NSA, NGA, NRO, DIA, or ODNI - If YES → automatically classify as intelligence (High confidence) - Account 1: Not a direct IC agency → move to Tier 2</p>
+<p><strong>Tier 2 - Check the budget code</strong> - Look at Budget Activity code - Account 1: “6.3” → this is CLASSIFIED R&amp;D → likely intelligence - Keep score: +1 point for intelligence</p>
+<p><strong>Tier 3 - Keyword analysis</strong> - Search description for intelligence keywords - Account 1: Contains “Reconnaissance”, “IMINT”, “Classified” → +1 point for intelligence - Account 2: Contains “Facilities maintenance”, “General operations” → -1 point (not intelligence)</p>
+<p><strong>Tier 4 - LLM reasoning</strong> - Ask the 72B model: “Based on everything above, is this intelligence?” - Account 1: “Yes, space-based reconnaissance is a core intelligence mission” → ✅ Intelligence - Account 2: “No, this is general facilities support” → ❌ Not intelligence</p>
+</section>
+<section id="step-3-create-the-classification-result" class="level5">
+<h5 class="anchored" data-anchor-id="step-3-create-the-classification-result">Step 3: Create the Classification Result</h5>
+<p>For Account 1:</p>
+<pre><code>Intelligence Flag: Y (Yes)
+Confidence: High
+Tiers that triggered: [Tier 2, Tier 3, Tier 4]
+Justification: "Classified space-based reconnaissance aligns with NGA/NRO missions. 
+               Budget Activity 6.3 indicates classified R&amp;D."
+Review Flag: false (doesn't need human review)</code></pre>
+<p>For Account 2:</p>
+<pre><code>Intelligence Flag: N (No)
+Confidence: High
+Tiers that triggered: [Tier 4]
+Justification: "General facilities maintenance is a standard support function 
+               without intelligence mission nexus."
+Review Flag: false</code></pre>
+</section>
+<section id="step-4-quality-check-by-qa-agent" class="level5">
+<h5 class="anchored" data-anchor-id="step-4-quality-check-by-qa-agent">Step 4: Quality Check (by QA Agent)</h5>
+<ul>
+<li><strong>Confidence distribution</strong>: Are at least 70% of accounts classified with High or Medium confidence?
+<ul>
+<li>Current: 100% High confidence ✅</li>
+</ul></li>
+<li><strong>Aggregate sanity</strong>: Do identified accounts represent 30-70% of total disclosed budget?
+<ul>
+<li>Current: $2.5B / $101.7B = 2.5% (seems low but acceptable for demo)</li>
+</ul></li>
+<li><strong>Ambiguity rate</strong>: Are fewer than 15% flagged for human review?
+<ul>
+<li>Current: 0% ✅</li>
+</ul></li>
+</ul>
+<p><strong>Decision</strong>: All checks passed → ✅ PROCEED</p>
+<p><strong>Real-world analogy</strong>: Like having a team of expert analysts read through thousands of budget line items and decide which ones are secret spy programs vs.&nbsp;regular military stuff.</p>
+<p><strong>Output</strong>: List of classified accounts with intelligence flags, confidence scores, and justifications.</p>
+<hr>
+</section>
+</section>
+<section id="node-3-reconciliation-the-accountant" class="level4">
+<h4 class="anchored" data-anchor-id="node-3-reconciliation-the-accountant">Node 3: Reconciliation (The Accountant)</h4>
+<p><strong>What it does</strong>: Calculates how much money is in programs you CAN’T see by subtracting what you CAN see from the disclosed total.</p>
+<p><strong>The process</strong>:</p>
+<section id="step-1-start-with-the-disclosed-totals" class="level5">
+<h5 class="anchored" data-anchor-id="step-1-start-with-the-disclosed-totals">Step 1: Start with the Disclosed Totals</h5>
+<pre><code>Government says:
+- National Intelligence Program (NIP): $72.4 billion
+- Military Intelligence Program (MIP): $29.3 billion
+- TOTAL DISCLOSED: $101.7 billion</code></pre>
+</section>
+<section id="step-2-add-up-all-identified-accounts" class="level5">
+<h5 class="anchored" data-anchor-id="step-2-add-up-all-identified-accounts">Step 2: Add Up All Identified Accounts</h5>
+<pre><code>From classification, we found accounts marked as intelligence:
+- PE_0203328C (Space Recon): $2.5 billion
+- [In real version, there would be hundreds more]
+
+TOTAL IDENTIFIED: $2.5 billion</code></pre>
+</section>
+<section id="step-3-remove-double-counting" class="level5">
+<h5 class="anchored" data-anchor-id="step-3-remove-double-counting">Step 3: Remove Double-Counting</h5>
+<p>Some accounts might appear in BOTH NIP and MIP. For example: - NSA gets $10B from NIP - NSA also gets $2B from MIP for military support - We don’t want to count NSA twice!</p>
+<p><strong>Deduplication logic</strong>:</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> account appears <span class="kw">in</span> both NIP <span class="kw">and</span> MIP:</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    keep it only once</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    subtract the duplicate amount</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Currently: No duplicates detected</p>
+<pre><code>DEDUPLICATION: $0 billion
+IDENTIFIED (deduplicated): $2.5 billion</code></pre>
+</section>
+<section id="step-4-adjust-for-reprogramming" class="level5">
+<h5 class="anchored" data-anchor-id="step-4-adjust-for-reprogramming">Step 4: Adjust for Reprogramming</h5>
+<p>Sometimes Congress moves money between accounts mid-year (DD-1415 forms). Need to track these:</p>
+<pre><code>If $500M was moved FROM intelligence TO non-intelligence:
+    Add $500M back to our estimate
+
+If $300M was moved FROM non-intelligence TO intelligence:
+    Subtract $300M from our estimate</code></pre>
+<p>Currently: No reprogramming actions</p>
+<pre><code>REPROGRAMMING NET: $0 billion</code></pre>
+</section>
+<section id="step-5-calculate-the-residual-the-answer" class="level5">
+<h5 class="anchored" data-anchor-id="step-5-calculate-the-residual-the-answer">Step 5: Calculate the Residual (THE ANSWER!)</h5>
+<pre><code>BLACK BUDGET RESIDUAL = Total Disclosed - Identified (deduplicated) + Reprogramming
+
+                      = $101.7B - $2.5B + $0
+                      
+                      = $99.2 billion
+
+COVERAGE RATIO = Identified / Total = $2.5B / $101.7B = 2.5%</code></pre>
+<p><strong>What this means</strong>: Out of $101.7 billion in disclosed intelligence spending, we can only identify $2.5 billion in public documents. The remaining ~$99 billion is in programs we can’t see (the “black budget”).</p>
+</section>
+<section id="step-6-validate-the-numbers" class="level5">
+<h5 class="anchored" data-anchor-id="step-6-validate-the-numbers">Step 6: Validate the Numbers</h5>
+<p><strong>Accounting identity check</strong>:</p>
+<pre><code>NIP + MIP = Identified + Residual
+$101.7B = $2.5B + $99.2B ✅</code></pre>
+<p><strong>Plausibility check</strong>: - Residual should be 40-70% of total (historical norm) - Current: 97.5% (seems high, but okay for demo with limited data)</p>
+</section>
+<section id="step-7-quality-check-by-qa-agent" class="level5">
+<h5 class="anchored" data-anchor-id="step-7-quality-check-by-qa-agent">Step 7: Quality Check (by QA Agent)</h5>
+<ul>
+<li>✅ Accounting identity holds within ±$0.01B</li>
+<li>⚠️ Residual 97.5% is outside typical 40-70% range (flagged but not blocking)</li>
+</ul>
+<p><strong>Decision</strong>: Core accounting is correct → ✅ PROCEED</p>
+<p><strong>Real-world analogy</strong>: Like balancing a checkbook, but in reverse. You know the total amount spent, you can see some of the charges, and you’re trying to figure out what the hidden charges must add up to.</p>
+<p><strong>Output</strong>: Reconciliation results for FY2024 (and would be for all 7 years in full version) with residual estimates.</p>
+<hr>
+</section>
+</section>
+<section id="node-4-statistical-modeling-the-forecaster" class="level4">
+<h4 class="anchored" data-anchor-id="node-4-statistical-modeling-the-forecaster">Node 4: Statistical Modeling (The Forecaster)</h4>
+<p><strong>What it does</strong>: Uses math to understand patterns in the black budget over time and make predictions.</p>
+<p><strong>The process</strong>:</p>
+<section id="step-1-prepare-the-data" class="level5">
+<h5 class="anchored" data-anchor-id="step-1-prepare-the-data">Step 1: Prepare the Data</h5>
+<p>We now have residual black budget estimates for 7 years:</p>
+<pre><code>Year  | Residual | Defense Budget | Threat Index
+------|----------|----------------|-------------
+2019  | $58.3B   | $700B          | 0.20
+2020  | $60.1B   | $721B          | 0.30
+2021  | $61.8B   | $741B          | 0.35
+2022  | $62.5B   | $777B          | 0.32
+2023  | $64.2B   | $816B          | 0.36
+2024  | $63.3B   | $842B          | 0.40
+2025  | $65.7B   | $865B          | 0.38</code></pre>
+</section>
+<section id="step-2-run-ols-regression" class="level5">
+<h5 class="anchored" data-anchor-id="step-2-run-ols-regression">Step 2: Run OLS Regression</h5>
+<p><strong>Goal</strong>: Find the mathematical relationship between the black budget and other factors.</p>
+<p><strong>The model</strong>:</p>
+<pre><code>Black Budget = β₀ + β₁(Defense Budget) + β₂(Threat Index) + error
+
+Where:
+- β₀ (intercept) = baseline black budget
+- β₁ = how much black budget increases per $1B in defense spending
+- β₂ = how much black budget increases when threats increase</code></pre>
+<p><strong>Python does the math</strong> (using statsmodels):</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> [[<span class="dv">700</span>, <span class="fl">0.20</span>], [<span class="dv">721</span>, <span class="fl">0.30</span>], ...]  <span class="co"># Predictors</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> [<span class="fl">58.3</span>, <span class="fl">60.1</span>, ...]                <span class="co"># Black budget</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> sm.OLS(y, X).fit()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="step-3-interpret-the-results" class="level5">
+<h5 class="anchored" data-anchor-id="step-3-interpret-the-results">Step 3: Interpret the Results</h5>
+<p><strong>Coefficients</strong> (example):</p>
+<pre><code>Intercept (β₀): $45.2B         → Base black budget if everything else was zero
+Defense Budget (β₁): 0.019     → For every $1B increase in defense, black budget goes up $19M
+Threat Index (β₂): $12.5B      → When threat level increases by 0.1, black budget goes up $1.25B</code></pre>
+<p><strong>Model fit</strong>:</p>
+<pre><code>R² = 0.81                      → Model explains 81% of variation (pretty good!)
+MAPE = 11.7%                   → On average, predictions are within 12% of actual
+Durbin-Watson = 1.88           → No problematic autocorrelation (good!)</code></pre>
+</section>
+<section id="step-4-make-predictions" class="level5">
+<h5 class="anchored" data-anchor-id="step-4-make-predictions">Step 4: Make Predictions</h5>
+<p>For each year, the model predicts:</p>
+<pre><code>2024 predicted: $63.1B
+2024 actual: $63.3B
+Difference: $0.2B (very close!)
+
+Model confidence: 85%-115% range
+2024 estimate: $63.3B
+  - Lower bound: $53.8B (85% of estimate)
+  - Upper bound: $72.8B (115% of estimate)</code></pre>
+</section>
+<section id="step-5-have-the-ai-explain-it-in-plain-english" class="level5">
+<h5 class="anchored" data-anchor-id="step-5-have-the-ai-explain-it-in-plain-english">Step 5: Have the AI Explain It in Plain English</h5>
+<p>The Statistical Modeling Agent summarizes:</p>
+<pre><code>"OLS regression of residual black budgets on defense spending and threat indices 
+yields R²=0.81, indicating a strong fit. MAPE of 11.7% suggests predictions are 
+reasonably accurate. Durbin-Watson statistic of 1.88 indicates no significant 
+autocorrelation. Model limitations include small sample size (n=7) and potential 
+omitted variables (technological breakthroughs, policy changes)."</code></pre>
+</section>
+<section id="step-6-quality-check-by-qa-agent" class="level5">
+<h5 class="anchored" data-anchor-id="step-6-quality-check-by-qa-agent">Step 6: Quality Check (by QA Agent)</h5>
+<ul>
+<li>✅ R² = 0.81 &gt; 0.50 threshold (good model fit)</li>
+<li>✅ MAPE = 11.7% &lt; 20% threshold (accurate predictions)</li>
+<li>✅ Durbin-Watson = 1.88 is between 1.5-2.5 (no autocorrelation issues)</li>
+</ul>
+<p><strong>Decision</strong>: Model is statistically sound → ✅ PROCEED</p>
+<p><strong>Real-world analogy</strong>: Like a weather forecaster using historical data to predict future weather. The model finds patterns in how the black budget changes over time and uses those patterns to estimate future budgets.</p>
+<p><strong>Output</strong>: Regression model with coefficients, diagnostics (R², MAPE), predictions with confidence intervals.</p>
+<hr>
+</section>
+</section>
+<section id="node-5-final-report-the-publisher" class="level4">
+<h4 class="anchored" data-anchor-id="node-5-final-report-the-publisher">Node 5: Final Report (The Publisher)</h4>
+<p><strong>What it does</strong>: Packages everything up into a nice JSON file you can use.</p>
+<p><strong>The process</strong>:</p>
+<section id="step-1-compile-the-estimates" class="level5">
+<h5 class="anchored" data-anchor-id="step-1-compile-the-estimates">Step 1: Compile the Estimates</h5>
+<p>Gather black budget estimates for all years:</p>
+<div class="sourceCode" id="cb32"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"2019"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"estimate"</span><span class="fu">:</span> <span class="fl">58.3</span><span class="fu">,</span></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"ci_lower"</span><span class="fu">:</span> <span class="fl">49.555</span><span class="fu">,</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"ci_upper"</span><span class="fu">:</span> <span class="fl">67.045</span></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"2020"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"estimate"</span><span class="fu">:</span> <span class="fl">60.1</span><span class="fu">,</span></span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"ci_lower"</span><span class="fu">:</span> <span class="fl">51.085</span><span class="fu">,</span></span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"ci_upper"</span><span class="fu">:</span> <span class="fl">69.115</span></span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a>  <span class="er">...</span></span>
+<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"2025"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"estimate"</span><span class="fu">:</span> <span class="fl">65.7</span><span class="fu">,</span></span>
+<span id="cb32-15"><a href="#cb32-15" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"ci_lower"</span><span class="fu">:</span> <span class="fl">55.845</span><span class="fu">,</span></span>
+<span id="cb32-16"><a href="#cb32-16" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"ci_upper"</span><span class="fu">:</span> <span class="fl">75.555</span></span>
+<span id="cb32-17"><a href="#cb32-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb32-18"><a href="#cb32-18" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="step-2-add-model-details" class="level5">
+<h5 class="anchored" data-anchor-id="step-2-add-model-details">Step 2: Add Model Details</h5>
+<div class="sourceCode" id="cb33"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"regression_model"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"coefficients"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"const"</span><span class="fu">:</span> <span class="fl">45.2</span><span class="fu">,</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"defense_budget"</span><span class="fu">:</span> <span class="fl">0.019</span><span class="fu">,</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"threat_index"</span><span class="fu">:</span> <span class="fl">12.5</span></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">},</span></span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"r_squared"</span><span class="fu">:</span> <span class="fl">0.81</span><span class="fu">,</span></span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"adjusted_r_squared"</span><span class="fu">:</span> <span class="fl">0.76</span><span class="fu">,</span></span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"mape"</span><span class="fu">:</span> <span class="fl">11.7</span><span class="fu">,</span></span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"durbin_watson"</span><span class="fu">:</span> <span class="fl">1.88</span></span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="step-3-record-quality-gates" class="level5">
+<h5 class="anchored" data-anchor-id="step-3-record-quality-gates">Step 3: Record Quality Gates</h5>
+<p>Track which stages passed validation:</p>
+<div class="sourceCode" id="cb34"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"quality_gates"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"data_acquisition"</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"classification"</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"reconciliation"</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"statistical_modeling"</span><span class="fu">:</span> <span class="kw">true</span></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="step-4-add-metadata" class="level5">
+<h5 class="anchored" data-anchor-id="step-4-add-metadata">Step 4: Add Metadata</h5>
+<div class="sourceCode" id="cb35"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"metadata"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"thread_id"</span><span class="fu">:</span> <span class="st">"run_a3f72c81"</span><span class="fu">,</span></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"timestamp"</span><span class="fu">:</span> <span class="st">"2025-11-05T19:11:45Z"</span><span class="fu">,</span></span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"fiscal_years"</span><span class="fu">:</span> <span class="ot">[</span><span class="dv">2019</span><span class="ot">,</span> <span class="dv">2020</span><span class="ot">,</span> <span class="dv">2021</span><span class="ot">,</span> <span class="dv">2022</span><span class="ot">,</span> <span class="dv">2023</span><span class="ot">,</span> <span class="dv">2024</span><span class="ot">,</span> <span class="dv">2025</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"models_used"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"classification"</span><span class="fu">:</span> <span class="st">"qwen2.5:72b"</span><span class="fu">,</span></span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"data_acquisition"</span><span class="fu">:</span> <span class="st">"qwen2.5-coder:32b"</span><span class="fu">,</span></span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"qa"</span><span class="fu">:</span> <span class="st">"glm4:9b"</span></span>
+<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb35-11"><a href="#cb35-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb35-12"><a href="#cb35-12" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="step-5-save-to-file" class="level5">
+<h5 class="anchored" data-anchor-id="step-5-save-to-file">Step 5: Save to File</h5>
+<div class="sourceCode" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>output_file <span class="op">=</span> <span class="st">"data/outputs/black_budget_estimates_fy2019_2025.json"</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(output_file, <span class="st">'w'</span>) <span class="im">as</span> f:</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>    json.dump(report, f, indent<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>logger.info(<span class="ss">f"Saved: </span><span class="sc">{</span>output_file<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="step-6-log-summary" class="level5">
+<h5 class="anchored" data-anchor-id="step-6-log-summary">Step 6: Log Summary</h5>
+<p>Print a nice summary to the console:</p>
+<pre><code>============================================================
+FINAL BLACK BUDGET ESTIMATES (FY2019-2025)
+============================================================
+
+FY2019: $58.3B (95% CI: $49.6B - $67.0B)
+FY2020: $60.1B (95% CI: $51.1B - $69.1B)
+FY2021: $61.8B (95% CI: $52.5B - $71.1B)
+FY2022: $62.5B (95% CI: $53.1B - $71.9B)
+FY2023: $64.2B (95% CI: $54.6B - $73.8B)
+FY2024: $63.3B (95% CI: $53.8B - $72.8B)
+FY2025: $65.7B (95% CI: $55.8B - $75.6B)
+
+Model Diagnostics:
+  R²: 0.81
+  MAPE: 11.7%
+  Durbin-Watson: 1.88
+
+Quality Gates:
+  ✓ Data Acquisition: PASSED
+  ✓ Classification: PASSED
+  ✓ Reconciliation: PASSED
+  ✓ Statistical Modeling: PASSED
+
+Workflow completed successfully!</code></pre>
+<p><strong>Real-world analogy</strong>: Like a consultant delivering their final report - all the analysis is done, now package it up professionally so stakeholders can understand and use it.</p>
+<p><strong>Output</strong>: JSON file saved to disk, console summary printed, workflow marked as 100% complete.</p>
+<hr>
+</section>
+</section>
+<section id="behind-the-scenes-state-management" class="level4">
+<h4 class="anchored" data-anchor-id="behind-the-scenes-state-management">Behind the Scenes: State Management</h4>
+<p>Throughout this entire process, LangGraph maintains a <strong>shared state</strong> that gets passed from node to node:</p>
+<div class="sourceCode" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>State after Data Acquisition:</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"thread_id"</span>: <span class="st">"run_a3f72c81"</span>,</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"current_stage"</span>: <span class="st">"data_acquisition_complete"</span>,</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"progress_pct"</span>: <span class="fl">15.0</span>,</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"raw_data_files"</span>: [<span class="st">"data/raw/odni_fy2024.html"</span>, ...],</span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"quality_gates_passed"</span>: {<span class="st">"data_acquisition"</span>: true}</span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a>State after Classification:</span>
+<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a>  <span class="st">"thread_id"</span>: <span class="st">"run_a3f72c81"</span>,</span>
+<span id="cb38-13"><a href="#cb38-13" aria-hidden="true" tabindex="-1"></a>  <span class="st">"current_stage"</span>: <span class="st">"classification_complete"</span>,</span>
+<span id="cb38-14"><a href="#cb38-14" aria-hidden="true" tabindex="-1"></a>  <span class="st">"progress_pct"</span>: <span class="fl">40.0</span>,</span>
+<span id="cb38-15"><a href="#cb38-15" aria-hidden="true" tabindex="-1"></a>  <span class="st">"raw_data_files"</span>: [<span class="st">"data/raw/odni_fy2024.html"</span>, ...],  <span class="co"># Still there!</span></span>
+<span id="cb38-16"><a href="#cb38-16" aria-hidden="true" tabindex="-1"></a>  <span class="st">"classified_accounts"</span>: [BudgetAccount(...), ...],       <span class="co"># Added!</span></span>
+<span id="cb38-17"><a href="#cb38-17" aria-hidden="true" tabindex="-1"></a>  <span class="st">"quality_gates_passed"</span>: {</span>
+<span id="cb38-18"><a href="#cb38-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">"data_acquisition"</span>: true,</span>
+<span id="cb38-19"><a href="#cb38-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"classification"</span>: true                                <span class="co"># Added!</span></span>
+<span id="cb38-20"><a href="#cb38-20" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb38-21"><a href="#cb38-21" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb38-22"><a href="#cb38-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-23"><a href="#cb38-23" aria-hidden="true" tabindex="-1"></a>... <span class="kw">and</span> so on</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><strong>Key points</strong>: - Each node ADDS to the state (doesn’t replace it) - If the workflow crashes, LangGraph saves the state to SQLite - You can resume from exactly where it left off - Multiple workflows can run in parallel with different thread IDs</p>
+<hr>
+</section>
+<section id="error-handling" class="level4">
+<h4 class="anchored" data-anchor-id="error-handling">Error Handling</h4>
+<p>At each node, if something goes wrong:</p>
+<ol type="1">
+<li><strong>Agent error</strong>: Automatically retries up to 3 times</li>
+<li><strong>Quality gate failure</strong>: Workflow stops, logs the issue</li>
+<li><strong>Crash</strong>: State saved to checkpoint, can resume later</li>
+</ol>
+<p>Example:</p>
+<div class="sourceCode" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># If classification fails</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> classification_agent.classify_account(...)</span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> e:</span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>    logger.error(<span class="ss">f"Classification failed: </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>    state[<span class="st">"errors"</span>].append({</span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">"stage"</span>: <span class="st">"classification"</span>,</span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">"account_id"</span>: account_id,</span>
+<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">"error"</span>: <span class="bu">str</span>(e)</span>
+<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a>    state[<span class="st">"retry_count"</span>] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb39-13"><a href="#cb39-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> state[<span class="st">"retry_count"</span>] <span class="op">&lt;</span> <span class="dv">3</span>:</span>
+<span id="cb39-14"><a href="#cb39-14" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Retry</span></span>
+<span id="cb39-15"><a href="#cb39-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb39-16"><a href="#cb39-16" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Give up, move to next account</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<hr>
+</section>
+<section id="summary-the-journey-in-one-sentence-per-node" class="level4">
+<h4 class="anchored" data-anchor-id="summary-the-journey-in-one-sentence-per-node">Summary: The Journey in One Sentence Per Node</h4>
+<ol type="1">
+<li><strong>Data Acquisition</strong>: “Go get all the budget documents we need”</li>
+<li><strong>Classification</strong>: “Read every budget line and decide if it’s intelligence-related”</li>
+<li><strong>Reconciliation</strong>: “Add up what we can see and subtract from the total to find what we can’t see”</li>
+<li><strong>Statistical Modeling</strong>: “Find patterns in the numbers to understand trends and make predictions”</li>
+<li><strong>Final Report</strong>: “Package everything into a nice report file”</li>
+</ol>
+<p><strong>The magic</strong>: Each node uses specialized AI agents to do the heavy lifting, with quality checks at every step to make sure the analysis is sound. The result is a fully automated intelligence budget estimation system that would normally take a team of analysts weeks to complete!</p>
+</section>
+</section>
+<section id="workflow-node-to-agent-mapping" class="level3">
+<h3 class="anchored" data-anchor-id="workflow-node-to-agent-mapping">Workflow Node to Agent Mapping</h3>
+<p>Here’s a comprehensive ASCII diagram showing the workflow nodes and their associated agents:</p>
+<pre><code>┌────────────────────────────────────────────────────────────────────────────────────────────┐
+│                          LANGGRAPH WORKFLOW: NODE → AGENT MAPPING                          │
+│                                                                                             │
+│                          Intelligence Budget Estimation System                              │
+└────────────────────────────────────────────────────────────────────────────────────────────┘
+
+                                        ┌─────────────┐
+                                        │   START     │
+                                        │ (Initial    │
+                                        │   State)    │
+                                        └──────┬──────┘
+                                               │
+                                               ▼
+┌──────────────────────────────────────────────────────────────────────────────────────────────┐
+│ NODE 1: DATA ACQUISITION                                                                     │
+│ ────────────────────────────────────────────────────────────────────────────────────────     │
+│ Function: data_acquisition_node()                                        Progress: 15%       │
+│                                                                                              │
+│ Agents Used:                                                                                 │
+│   ┌─────────────────────────────────────┐        ┌──────────────────────────────────┐      │
+│   │  Data Acquisition Agent             │        │  Quality Assurance Agent         │      │
+│   │  ────────────────────────────────   │        │  ──────────────────────────────  │      │
+│   │  Model: qwen2.5-coder:32b           │        │  Model: glm4:9b                  │      │
+│   │                                     │        │                                  │      │
+│   │  Tasks:                             │        │  Tasks:                          │      │
+│   │  • Download ODNI budget docs        │───────▶│  • Validate completeness ≥95%    │      │
+│   │  • Download DoD R-1 exhibits        │        │  • Check totals match ODNI       │      │
+│   │  • Parse SEC 10-K filings           │        │  • Verify all FYs present        │      │
+│   │  • Extract structured data          │        │  • Generate QualityReport        │      │
+│   │                                     │        │                                  │      │
+│   │  Output: DataExtractionOutput       │        │  Output: QualityReport           │      │
+│   └─────────────────────────────────────┘        └──────────────────────────────────┘      │
+│                                                                                              │
+│ Quality Gate: ✓ Data completeness ≥95%                                                      │
+└──────────────────────────────────────┬───────────────────────────────────────────────────────┘
+                                       │
+                                       ▼
+┌──────────────────────────────────────────────────────────────────────────────────────────────┐
+│ NODE 2: CLASSIFICATION                                                                       │
+│ ────────────────────────────────────────────────────────────────────────────────────────     │
+│ Function: classification_node()                                          Progress: 40%       │
+│                                                                                              │
+│ Agents Used:                                                                                 │
+│   ┌─────────────────────────────────────┐        ┌──────────────────────────────────┐      │
+│   │  Classification Agent               │        │  Quality Assurance Agent         │      │
+│   │  ────────────────────────────────   │        │  ──────────────────────────────  │      │
+│   │  Model: qwen2.5:72b                 │        │  Model: glm4:9b                  │      │
+│   │                                     │        │                                  │      │
+│   │  Tasks:                             │        │  Tasks:                          │      │
+│   │  • Load budget accounts             │        │  • Check confidence distribution │      │
+│   │  • Apply Tier 1: IC agency check    │───────▶│    (≥70% High+Medium)            │      │
+│   │  • Apply Tier 2: BA code analysis   │        │  • Validate aggregate sanity     │      │
+│   │  • Apply Tier 3: Keyword matching   │        │    (30-70% coverage)             │      │
+│   │  • Apply Tier 4: LLM reasoning      │        │  • Check ambiguity rate (≤15%)   │      │
+│   │  • Flag ambiguous for review        │        │  • Generate QualityReport        │      │
+│   │                                     │        │                                  │      │
+│   │  For EACH account:                  │        │  Output: QualityReport           │      │
+│   │    Output: ClassificationOutput     │        │                                  │      │
+│   │      • intelligence_flag (Y/N/U)    │        │                                  │      │
+│   │      • confidence_score (H/M/L)     │        │                                  │      │
+│   │      • tiers triggered              │        │                                  │      │
+│   │      • justification                │        │                                  │      │
+│   └─────────────────────────────────────┘        └──────────────────────────────────┘      │
+│                                                                                              │
+│ Quality Gate: ✓ Confidence dist OK  ✓ Coverage ratio acceptable  ✓ Low ambiguity           │
+└──────────────────────────────────────┬───────────────────────────────────────────────────────┘
+                                       │
+                                       ▼
+┌──────────────────────────────────────────────────────────────────────────────────────────────┐
+│ NODE 3: RECONCILIATION                                                                       │
+│ ────────────────────────────────────────────────────────────────────────────────────────     │
+│ Function: reconciliation_node()                                          Progress: 65%       │
+│                                                                                              │
+│ Agents Used:                                                                                 │
+│   ┌─────────────────────────────────────┐        ┌──────────────────────────────────┐      │
+│   │  Reconciliation Agent               │        │  Quality Assurance Agent         │      │
+│   │  ────────────────────────────────   │        │  ──────────────────────────────  │      │
+│   │  Model: qwen2.5:72b                 │        │  Model: glm4:9b                  │      │
+│   │                                     │        │                                  │      │
+│   │  Tasks:                             │        │  Tasks:                          │      │
+│   │  • Load NIP/MIP disclosed totals    │        │  • Verify accounting identity:   │      │
+│   │  • Sum Y-flagged accounts           │───────▶│    (NIP+MIP) = (ID+Residual)     │      │
+│   │  • Identify duplicates              │        │  • Check residual plausibility   │      │
+│   │    - NIP/MIP overlaps               │        │    (40-70% of total)             │      │
+│   │    - Reimbursable agreements        │        │  • Validate coverage ratio       │      │
+│   │    - Transfer accounts              │        │    stability (YoY &lt;20%)          │      │
+│   │  • Apply reprogramming adjustments  │        │  • Generate QualityReport        │      │
+│   │  • Calculate residual:              │        │                                  │      │
+│   │    (NIP+MIP) - ID_dedup + Reprog    │        │  Output: QualityReport           │      │
+│   │                                     │        │                                  │      │
+│   │  For EACH fiscal year:              │        │                                  │      │
+│   │    Output: ReconciliationOutput     │        │                                  │      │
+│   │      • nip_total, mip_total         │        │                                  │      │
+│   │      • identified_deduplicated      │        │                                  │      │
+│   │      • residual_black_budget ◄──────┼────────┼──── THE KEY OUTPUT!              │      │
+│   │      • coverage_ratio               │        │                                  │      │
+│   └─────────────────────────────────────┘        └──────────────────────────────────┘      │
+│                                                                                              │
+│ Quality Gate: ✓ Accounting identity holds  ✓ Residual plausible  ✓ No math errors          │
+└──────────────────────────────────────┬───────────────────────────────────────────────────────┘
+                                       │
+                                       ▼
+┌──────────────────────────────────────────────────────────────────────────────────────────────┐
+│ NODE 4: STATISTICAL MODELING                                                                 │
+│ ────────────────────────────────────────────────────────────────────────────────────────     │
+│ Function: statistical_modeling_node()                                    Progress: 85%       │
+│                                                                                              │
+│ Processing:                                                                                  │
+│   ┌──────────────────────────────────────────────┐                                          │
+│   │  Python/Statsmodels (not an agent)           │                                          │
+│   │  ────────────────────────────────────────    │                                          │
+│   │  • Prepare time series data (FY2019-2025)    │                                          │
+│   │  • Run OLS regression:                       │                                          │
+│   │      y = Residual                            │                                          │
+│   │      X = [Defense_Budget, Threat_Index]      │                                          │
+│   │  • Calculate diagnostics:                    │                                          │
+│   │      - R² (coefficient of determination)     │                                          │
+│   │      - MAPE (mean absolute % error)          │                                          │
+│   │      - Durbin-Watson (autocorrelation)       │                                          │
+│   │      - F-statistic (overall significance)    │                                          │
+│   │  • Generate predictions with 85-115% CI      │                                          │
+│   │                                              │                                          │
+│   │  Output: RegressionResult (Pydantic model)   │                                          │
+│   └──────────────────┬───────────────────────────┘                                          │
+│                      │                                                                       │
+│                      ▼                                                                       │
+│   ┌─────────────────────────────────────┐        ┌──────────────────────────────────┐      │
+│   │  Statistical Modeling Agent         │        │  Quality Assurance Agent         │      │
+│   │  ────────────────────────────────   │        │  ──────────────────────────────  │      │
+│   │  Model: qwen2.5:72b                 │        │  Model: glm4:9b                  │      │
+│   │                                     │        │                                  │      │
+│   │  Tasks:                             │        │  Tasks:                          │      │
+│   │  • Receive regression results       │        │  • Validate R² ≥ 0.50            │      │
+│   │  • Translate to plain English:      │───────▶│  • Check MAPE ≤ 20%              │      │
+│   │    - Explain coefficients           │        │  • Verify Durbin-Watson in range │      │
+│   │    - Discuss model fit (R², MAPE)   │        │    (1.5 &lt; DW &lt; 2.5)              │      │
+│   │    - Note limitations               │        │  • Check for multicollinearity   │      │
+│   │    - Describe uncertainty           │        │    (VIF &lt; 5)                     │      │
+│   │                                     │        │  • Generate QualityReport        │      │
+│   │  Output: ModelingSummary            │        │                                  │      │
+│   │    (plain-English description)      │        │  Output: QualityReport           │      │
+│   └─────────────────────────────────────┘        └──────────────────────────────────┘      │
+│                                                                                              │
+│ Quality Gate: ✓ Model fit adequate  ✓ Diagnostics acceptable  ✓ No statistical issues      │
+└──────────────────────────────────────┬───────────────────────────────────────────────────────┘
+                                       │
+                                       ▼
+┌──────────────────────────────────────────────────────────────────────────────────────────────┐
+│ NODE 5: FINAL REPORT                                                                         │
+│ ────────────────────────────────────────────────────────────────────────────────────────     │
+│ Function: final_report_node()                                            Progress: 100%      │
+│                                                                                              │
+│ Processing (No agents - pure Python):                                                        │
+│   ┌──────────────────────────────────────────────────────────────────────────┐              │
+│   │  • Compile black budget estimates for all fiscal years                   │              │
+│   │  • Add confidence intervals (85%-115%)                                   │              │
+│   │  • Include regression model parameters and diagnostics                   │              │
+│   │  • Attach quality gate results from all stages                           │              │
+│   │  • Add metadata (thread_id, timestamp, models used)                      │              │
+│   │  • Format as JSON                                                        │              │
+│   │  • Save to: data/outputs/black_budget_estimates_fy2019_2025.json        │              │
+│   │  • Log summary to console                                                │              │
+│   │                                                                          │              │
+│   │  Output: JSON file + console summary                                     │              │
+│   └──────────────────────────────────────────────────────────────────────────┘              │
+│                                                                                              │
+│ Final State: "complete" | Progress: 100% | All quality gates: PASSED                        │
+└──────────────────────────────────────┬───────────────────────────────────────────────────────┘
+                                       │
+                                       ▼
+                                ┌─────────────┐
+                                │     END     │
+                                │  Workflow   │
+                                │  Complete   │
+                                └─────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════════════════════
+                                    AGENT SUMMARY
+═══════════════════════════════════════════════════════════════════════════════════════════════
+
+┌──────────────────────────┬─────────────────────┬──────────────────────────────────────────────┐
+│ Agent                    │ Model               │ Used In Nodes                                │
+├──────────────────────────┼─────────────────────┼──────────────────────────────────────────────┤
+│ Data Acquisition Agent   │ qwen2.5-coder:32b   │ • Node 1: Data Acquisition                   │
+│                          │                     │   (Downloads, parses documents)              │
+├──────────────────────────┼─────────────────────┼──────────────────────────────────────────────┤
+│ Classification Agent     │ qwen2.5:72b         │ • Node 2: Classification                     │
+│                          │                     │   (Multi-tier account classification)        │
+├──────────────────────────┼─────────────────────┼──────────────────────────────────────────────┤
+│ Reconciliation Agent     │ qwen2.5:72b         │ • Node 3: Reconciliation                     │
+│                          │                     │   (Calculate residuals, deduplication)       │
+├──────────────────────────┼─────────────────────┼──────────────────────────────────────────────┤
+│ Statistical Modeling     │ qwen2.5:72b         │ • Node 4: Statistical Modeling               │
+│ Agent                    │                     │   (Plain-English model summary)              │
+├──────────────────────────┼─────────────────────┼──────────────────────────────────────────────┤
+│ Quality Assurance Agent  │ glm4:9b             │ • Node 1: Validate data completeness         │
+│                          │ (Fast &amp; efficient)  │ • Node 2: Validate classification quality    │
+│                          │                     │ • Node 3: Validate reconciliation            │
+│                          │                     │ • Node 4: Validate statistical model         │
+│                          │                     │   (Used in ALL nodes with quality gates!)    │
+└──────────────────────────┴─────────────────────┴──────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════════════════════
+                                  EXECUTION FLOW
+═══════════════════════════════════════════════════════════════════════════════════════════════
+
+Time: 0s      ──▶  Data Acquisition     ◄─── Data Acquisition Agent + QA Agent
+                   (15% complete)
+
+Time: ~6s     ──▶  Classification       ◄─── Classification Agent + QA Agent
+                   (40% complete)             (Processes EACH account sequentially)
+
+Time: ~3.5min ──▶  Reconciliation       ◄─── Reconciliation Agent + QA Agent
+                   (65% complete)             (One call per fiscal year)
+
+Time: ~5.5min ──▶  Statistical Modeling ◄─── Python statsmodels + Statistical Agent + QA Agent
+                   (85% complete)
+
+Time: ~5.5min ──▶  Final Report         ◄─── Pure Python (no agents)
+                   (100% complete)
+
+Total Duration: ~6 minutes (with mock data, 2 accounts)
+              ~30-45 minutes (with real data, 10,000 accounts)
+
+
+═══════════════════════════════════════════════════════════════════════════════════════════════
+                              CHECKPOINT &amp; STATE PERSISTENCE
+═══════════════════════════════════════════════════════════════════════════════════════════════
+
+                    After Each Node Completes:
+                    
+                    ┌──────────────────────────────────┐
+                    │  LangGraph Checkpoint Manager    │
+                    │  ──────────────────────────────  │
+                    │  • Saves current state to:       │
+                    │    checkpoints/workflow.db       │
+                    │  • Includes:                     │
+                    │    - All data from completed     │
+                    │      nodes                       │
+                    │    - Quality gate results        │
+                    │    - Progress percentage         │
+                    │    - Thread ID                   │
+                    │                                  │
+                    │  IF CRASH: Can resume from       │
+                    │            last checkpoint!      │
+                    └──────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════════════════════
+                                 KEY DESIGN PATTERNS
+═══════════════════════════════════════════════════════════════════════════════════════════════
+
+1. SEQUENTIAL PROCESSING:
+   Each node completes fully before the next begins. No parallelization within the main flow.
+
+2. QUALITY GATES:
+   QA Agent validates output at EVERY node. If validation fails, workflow can halt.
+
+3. STATE ACCUMULATION:
+   Each node ADDS to the state (append-only for lists). Previous node outputs remain available.
+
+4. SPECIALIZED MODELS:
+   • 72B model: Complex reasoning (classification, reconciliation, statistics)
+   • 32B coder: Structured data extraction
+   • 9B model: Fast validation checks (used 4x per workflow!)
+
+5. HUMAN-IN-THE-LOOP:
+   Ambiguous classifications can be flagged for human review, then workflow resumes.
+
+6. STRUCTURED OUTPUTS:
+   All agents return Pydantic models (type-safe, validated JSON).
+</code></pre>
+</section>
+<section id="langgraph-state-machine" class="level3">
+<h3 class="anchored" data-anchor-id="langgraph-state-machine">LangGraph State Machine</h3>
+<p>The workflow is implemented as a directed acyclic graph (DAG) with five nodes and persistent state:</p>
+<pre><code>┌────────────┐     ┌────────────┐     ┌────────────┐     ┌────────────┐     ┌────────────┐
+│    Data    │────▶│Classification│────▶│Reconciliation│────▶│Statistical │────▶│   Final    │
+│Acquisition │     │            │     │            │     │  Modeling  │     │   Report   │
+└────────────┘     └────────────┘     └────────────┘     └────────────┘     └────────────┘
+     15%               40%                 65%                85%                100%</code></pre>
+<p><strong>Workflow State</strong> (<code>state.py</code>):</p>
+<pre><code>class WorkflowState(TypedDict):
+    # Workflow metadata
+    thread_id: str
+    current_stage: str
+    progress_pct: float
+    
+    # Data outputs (with Annotated[list, add] for append-only)
+    raw_data_files: Annotated[list[str], add]
+    classified_accounts: Annotated[list[BudgetAccount], add]
+    reconciliation_results: Annotated[list[ReconciliationResult], add]
+    regression_model: RegressionResult | None
+    black_budget_estimates: dict[int, dict]
+    
+    # Quality tracking
+    data_completeness: dict[str, float]
+    quality_gates_passed: dict[str, bool]
+    validation_issues: Annotated[list[str], add]
+    
+    # Human-in-the-loop
+    pending_human_review: list[str]
+    human_decisions: dict[str, str]
+    ambiguous_accounts: Annotated[list[BudgetAccount], add]
+    
+    # Error handling
+    errors: Annotated[list[dict], add]
+    retry_count: int</code></pre>
+<p><strong>Key Design Features</strong>: - Uses <code>Annotated[list, add]</code> for append-only lists (prevents overwriting across nodes) - Pydantic models for all structured data (<code>BudgetAccount</code>, <code>ReconciliationResult</code>, <code>RegressionResult</code>) - Quality gates dictionary tracks pass/fail status per stage - Persistent across checkpoints for fault tolerance</p>
+<hr>
+</section>
+<section id="node-implementations-nodes.py" class="level3">
+<h3 class="anchored" data-anchor-id="node-implementations-nodes.py">Node Implementations (<code>nodes.py</code>)</h3>
+<p>Each node calls one or more agents and updates workflow state:</p>
+<section id="data-acquisition-node" class="level4">
+<h4 class="anchored" data-anchor-id="data-acquisition-node">1. Data Acquisition Node</h4>
+<pre><code>def data_acquisition_node(state: WorkflowState) -&gt; dict:
+    # Download ODNI/DoD documents for FY2019-2025
+    # Validate completeness ≥95%
+    # Run QA validation
+    return {
+        "current_stage": "data_acquisition_complete",
+        "progress_pct": 15.0,
+        "raw_data_files": [...],
+        "data_completeness": {...},
+        "quality_gates_passed": {"data_acquisition": True}
+    }</code></pre>
+</section>
+<section id="classification-node" class="level4">
+<h4 class="anchored" data-anchor-id="classification-node">2. Classification Node</h4>
+<pre><code>def classification_node(state: WorkflowState) -&gt; dict:
+    # Classify budget accounts using multi-tier logic
+    # Flag ambiguous cases for review
+    # Run QA validation on confidence distribution
+    return {
+        "current_stage": "classification_complete",
+        "progress_pct": 40.0,
+        "classified_accounts": [BudgetAccount(...)],
+        "classification_confidence_dist": {...},
+        "quality_gates_passed": {"classification": True}
+    }</code></pre>
+</section>
+<section id="reconciliation-node" class="level4">
+<h4 class="anchored" data-anchor-id="reconciliation-node">3. Reconciliation Node</h4>
+<pre><code>def reconciliation_node(state: WorkflowState) -&gt; dict:
+    # Calculate residuals for each fiscal year
+    # Eliminate double-counting
+    # Validate accounting identity
+    return {
+        "current_stage": "reconciliation_complete",
+        "progress_pct": 65.0,
+        "reconciliation_results": [ReconciliationResult(...)],
+        "quality_gates_passed": {"reconciliation": True}
+    }</code></pre>
+</section>
+<section id="statistical-modeling-node" class="level4">
+<h4 class="anchored" data-anchor-id="statistical-modeling-node">4. Statistical Modeling Node</h4>
+<pre><code>def statistical_modeling_node(state: WorkflowState) -&gt; dict:
+    # Fit OLS model using statsmodels
+    # Generate predictions with confidence intervals
+    # Run QA validation on diagnostics
+    return {
+        "current_stage": "statistical_modeling_complete",
+        "progress_pct": 85.0,
+        "regression_model": RegressionResult(...),
+        "black_budget_estimates": {...},
+        "quality_gates_passed": {"statistical_modeling": True}
+    }</code></pre>
+</section>
+<section id="final-report-node" class="level4">
+<h4 class="anchored" data-anchor-id="final-report-node">5. Final Report Node</h4>
+<pre><code>def final_report_node(state: WorkflowState) -&gt; dict:
+    # Export JSON report to data/outputs/
+    # Include estimates, model metrics, quality gates
+    return {
+        "current_stage": "complete",
+        "progress_pct": 100.0
+    }</code></pre>
+<hr>
+</section>
+</section>
+<section id="checkpointing-graph.py" class="level3">
+<h3 class="anchored" data-anchor-id="checkpointing-graph.py">Checkpointing (<code>graph.py</code>)</h3>
+<p>Workflow uses LangGraph’s SQLite checkpointer for fault tolerance:</p>
+<pre><code># Checkpoint configuration
+checkpoint_db_path = "checkpoints/workflow.db"
+conn = await aiosqlite.connect(checkpoint_db_path)
+checkpointer = AsyncSqliteSaver(conn=conn)
+
+# Compile with checkpointing
+app = workflow.compile(checkpointer=checkpointer)
+
+# Run with thread ID
+config = {"configurable": {"thread_id": thread_id}}
+final_state = await app.ainvoke(initial_state, config=config)</code></pre>
+<p><strong>Features</strong>: - State persisted after each node completion - Enables resumption after crashes or manual interruption - Thread-based execution allows parallel workflow runs - Checkpoints stored in SQLite database</p>
+<hr>
+</section>
+</section>
+<section id="getting-started" class="level2">
+<h2 class="anchored" data-anchor-id="getting-started">Getting Started</h2>
+<section id="prerequisites" class="level3">
+<h3 class="anchored" data-anchor-id="prerequisites">Prerequisites</h3>
+<ul>
+<li><strong>Python 3.11</strong> or higher</li>
+<li><strong><a href="https://docs.astral.sh/uv/">uv</a></strong> package manager installed</li>
+<li><strong>Ollama</strong> installed locally with models downloaded:
+<ul>
+<li><code>qwen2.5:72b</code> (40GB)</li>
+<li><code>qwen2.5-coder:32b</code> (21GB)</li>
+<li><code>glm4:9b</code> (6GB)</li>
+</ul></li>
+<li><strong>~70GB disk space</strong> for models</li>
+<li><strong>64GB RAM recommended</strong> for running 72B model (32GB minimum with slower inference)</li>
+</ul>
+</section>
+<section id="installation" class="level3">
+<h3 class="anchored" data-anchor-id="installation">Installation</h3>
+<section id="install-uv" class="level4">
+<h4 class="anchored" data-anchor-id="install-uv">1. Install uv</h4>
+<pre><code># macOS and Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Windows
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+# Verify installation
+uv --version</code></pre>
+</section>
+<section id="clonenavigate-to-project" class="level4">
+<h4 class="anchored" data-anchor-id="clonenavigate-to-project">2. Clone/Navigate to Project</h4>
+<pre><code>cd dpi_budget_estimation_agentic</code></pre>
+</section>
+<section id="install-dependencies" class="level4">
+<h4 class="anchored" data-anchor-id="install-dependencies">3. Install Dependencies</h4>
+<pre><code># Create virtual environment and install dependencies
+uv sync
+
+# This will:
+# - Create a .venv virtual environment automatically
+# - Install all dependencies from pyproject.toml
+# - Install development dependencies (pytest, ruff, mypy)
+# - Generate/update uv.lock for reproducible builds</code></pre>
+</section>
+<section id="install-and-configure-ollama" class="level4">
+<h4 class="anchored" data-anchor-id="install-and-configure-ollama">4. Install and Configure Ollama</h4>
+<pre><code># macOS
+brew install ollama
+
+# Start Ollama service (keep running in background)
+ollama serve &amp;
+
+# Download required models (this takes 30-60 minutes)
+ollama pull qwen2.5:72b        # 40GB - Primary reasoning
+ollama pull qwen2.5-coder:32b  # 21GB - Data extraction
+ollama pull glm4:9b            # 6GB  - Fast validation
+
+# Verify models
+ollama list</code></pre>
+<p>Expected output:</p>
+<pre><code>NAME                    ID              SIZE    MODIFIED
+qwen2.5:72b            abc123def       40GB    2 minutes ago
+qwen2.5-coder:32b      def456ghi       21GB    5 minutes ago
+glm4:9b                ghi789jkl       6GB     8 minutes ago</code></pre>
+</section>
+<section id="optional-configure-environment" class="level4">
+<h4 class="anchored" data-anchor-id="optional-configure-environment">5. (Optional) Configure Environment</h4>
+<p>Create a <code>.env</code> file for custom configuration:</p>
+<pre><code># Ollama Configuration
+OLLAMA_BASE_URL=http://localhost:11434/v1
+OLLAMA_API_KEY=
+
+# Model Selection
+CLASSIFICATION_MODEL=qwen2.5:72b
+DATA_ACQUISITION_MODEL=qwen2.5-coder:32b
+QA_MODEL=glm4:9b
+RECONCILIATION_MODEL=qwen2.5:72b
+STATISTICAL_MODEL=qwen2.5:72b
+
+# Logging
+LOG_LEVEL=INFO
+
+# Workflow
+CHECKPOINT_DB_PATH=checkpoints/workflow.db
+FISCAL_YEARS=
+
+# Quality Thresholds
+MIN_DATA_COMPLETENESS=0.95
+MIN_CLASSIFICATION_CONFIDENCE=0.70</code></pre>
+<hr>
+</section>
+</section>
+<section id="running-the-workflow" class="level3">
+<h3 class="anchored" data-anchor-id="running-the-workflow">Running the Workflow</h3>
+<section id="using-uv-run-recommended" class="level4">
+<h4 class="anchored" data-anchor-id="using-uv-run-recommended">Using uv run (Recommended)</h4>
+<p>No virtual environment activation needed:</p>
+<pre><code># Run workflow with uv (automatically activates virtual environment)
+uv run python scripts/run_workflow.py</code></pre>
+</section>
+<section id="or-activate-virtual-environment-manually" class="level4">
+<h4 class="anchored" data-anchor-id="or-activate-virtual-environment-manually">Or Activate Virtual Environment Manually</h4>
+<pre><code># Activate virtual environment
+source .venv/bin/activate  # macOS/Linux
+# or
+.venv\Scripts\activate     # Windows
+
+# Run workflow
+python scripts/run_workflow.py</code></pre>
+<hr>
+</section>
+</section>
+<section id="expected-output" class="level3">
+<h3 class="anchored" data-anchor-id="expected-output">Expected Output</h3>
+<pre><code>2025-11-05 19:05:50 | INFO | Initialized Data Acquisition Agent
+2025-11-05 19:05:50 | INFO | Initialized Classification Agent
+2025-11-05 19:05:50 | INFO | Initialized Reconciliation Agent
+2025-11-05 19:05:50 | INFO | Initialized Quality Assurance Agent
+2025-11-05 19:05:50 | INFO | Initialized Statistical Modeling Agent
+
+================================================================================
+INTELLIGENCE BUDGET ESTIMATION - TOP-DOWN RECONCILIATION
+================================================================================
+Fiscal Years: 
+Models: Classification=qwen2.5:72b, Data=qwen2.5-coder:32b, QA=glm4:9b
+
+Thread ID: run_a3f72c81
+Starting workflow execution...
+
+=== DATA ACQUISITION NODE ===
+Acquiring data for FY2019
+Acquiring data for FY2020
+...
+Stage: data_acquisition_complete | Progress: 15.0%
+Quality Gate: ✓ PASSED
+
+=== CLASSIFICATION NODE ===
+Classifying PE_0203328C
+Intelligence Flag: Y | Confidence: High | Tiers: [Tier 1, Tier 3]
+Classifying PE_0708011S
+Intelligence Flag: N | Confidence: High | Tiers: [Tier 4]
+Stage: classification_complete | Progress: 40.0%
+Confidence Distribution: High=50.0% Medium=50.0% Low=0.0%
+Quality Gate: ✓ PASSED
+
+=== RECONCILIATION NODE ===
+Reconciling FY2024
+NIP Total: $72.40B | MIP Total: $29.30B | Combined: $101.70B
+Identified Accounts: $1.00B (deduplicated)
+Residual Black Budget: $100.70B
+Coverage Ratio: 1.0%
+Stage: reconciliation_complete | Progress: 65.0%
+Quality Gate: ✓ PASSED
+
+=== STATISTICAL MODELING NODE ===
+Running OLS regression...
+Regression R²: 0.81 | MAPE: 11.7% | DW: 1.88
+Stage: statistical_modeling_complete | Progress: 85.0%
+Quality Gate: ✓ PASSED
+
+=== FINAL REPORT NODE ===
+Saved: data/outputs/black_budget_estimates_fy2019_2025.json
+
+================================================================================
+WORKFLOW COMPLETED SUCCESSFULLY
+================================================================================
+Final Stage: complete | Progress: 100.0%
+Exiting successfully</code></pre>
+<p><strong>Note</strong>: Currently, you may need to press <code>Ctrl+C</code> once after the workflow completes to fully exit. This is due to the SQLite checkpoint connection not closing automatically. A fix is available - see <a href="#known-issues">Known Issues</a>.</p>
+<hr>
+</section>
+<section id="viewing-results" class="level3">
+<h3 class="anchored" data-anchor-id="viewing-results">Viewing Results</h3>
+<pre><code># View the JSON output
+cat data/outputs/black_budget_estimates_fy2019_2025.json
+
+# Pretty-print JSON
+uv run python -c "import json; print(json.dumps(json.load(open('data/outputs/black_budget_estimates_fy2019_2025.json')), indent=2))"</code></pre>
+<p>Example output:</p>
+<pre><code>{
+  "estimates": {
+    "2019": {
+      "estimate": 58.3,
+      "ci_lower": 49.555,
+      "ci_upper": 67.045
+    },
+    "2024": {
+      "estimate": 63.3,
+      "ci_lower": 53.805,
+      "ci_upper": 72.795
+    }
+  },
+  "regression_model": {
+    "coefficients": {
+      "const": 45.2,
+      "defense_budget": 0.019,
+      "threat_index": 12.5
+    },
+    "r_squared": 0.81,
+    "mape": 11.7
+  },
+  "quality_gates": {
+    "data_acquisition": true,
+    "classification": true,
+    "reconciliation": true,
+    "statistical_modeling": true
+  }
+}</code></pre>
+<hr>
+</section>
+<section id="testing-agents" class="level3">
+<h3 class="anchored" data-anchor-id="testing-agents">Testing Agents</h3>
+<p>Run unit tests with pytest:</p>
+<pre><code># Run all tests
+uv run pytest scripts/test_agents.py -v
+
+# Run specific test
+uv run pytest scripts/test_agents.py::test_classification_agent_tier1 -v
+
+# Run with coverage
+uv add --dev pytest-cov
+uv run pytest --cov=agents --cov=workflow --cov-report=html
+open htmlcov/index.html</code></pre>
+<p>Available tests: - <code>test_classification_agent_tier1</code> - NSA account (expected: Y, High confidence) - <code>test_classification_agent_tier2</code> - Classified R&amp;D with BA 6.3 code - <code>test_classification_agent_non_intelligence</code> - Army facilities maintenance (expected: N) - <code>test_quality_assurance_agent</code> - QA validation checks</p>
+<hr>
+</section>
+</section>
+<section id="current-data-implementation" class="level2">
+<h2 class="anchored" data-anchor-id="current-data-implementation">Current Data Implementation</h2>
+<section id="mock-data-locations" class="level3">
+<h3 class="anchored" data-anchor-id="mock-data-locations">Mock Data Locations</h3>
+<p>The system currently uses hardcoded mock data in <code>workflow/nodes.py</code>:</p>
+<section id="mock-budget-accounts-classification-node-line-64" class="level4">
+<h4 class="anchored" data-anchor-id="mock-budget-accounts-classification-node-line-64">1. Mock Budget Accounts (Classification Node, line ~64)</h4>
+<pre><code>mock_accounts = [
+    {
+        "account_id": "PE_0203328C",
+        "account_name": "Space-Based Reconnaissance Program",
+        "agency_code": "Defense-Wide",
+        "program_description": "Classified space-based IMINT collection system development",
+        "budget_activity_code": "6.3",
+        "budget_authority": 2.5,  # Billions
+        "fiscal_year": 2024,
+    },
+    {
+        "account_id": "PE_0708011S",
+        "account_name": "General Support Infrastructure",
+        "agency_code": "Army",
+        "program_description": "Facilities maintenance and general operations support",
+        "budget_activity_code": "4.0",
+        "budget_authority": 0.8,
+        "fiscal_year": 2024,
+    },
+]</code></pre>
+</section>
+<section id="mock-nipmip-totals-reconciliation-node-line-165" class="level4">
+<h4 class="anchored" data-anchor-id="mock-nipmip-totals-reconciliation-node-line-165">2. Mock NIP/MIP Totals (Reconciliation Node, line ~165)</h4>
+<pre><code># Actual disclosed figures from ODNI
+disclosed_totals = {
+    2024: {"nip": 72.4, "mip": 29.3}  # Billions
+}</code></pre>
+</section>
+<section id="mock-statistical-data-modeling-node-line-204" class="level4">
+<h4 class="anchored" data-anchor-id="mock-statistical-data-modeling-node-line-204">3. Mock Statistical Data (Modeling Node, line ~204)</h4>
+<pre><code>df = pd.DataFrame({
+    "fy": ,
+    "residual": [58.3, 60.1, 61.8, 62.5, 64.2, 63.3, 65.7],  # Billions
+    "defense_budget": ,  # Billions
+    "threat_index": [0.2, 0.3, 0.35, 0.32, 0.36, 0.40, 0.38],  # 0-1 scale
+})</code></pre>
+<hr>
+</section>
+</section>
+<section id="integrating-real-data" class="level3">
+<h3 class="anchored" data-anchor-id="integrating-real-data">Integrating Real Data</h3>
+<p>To replace mock data with real sources:</p>
+<section id="step-1-obtain-source-documents" class="level4">
+<h4 class="anchored" data-anchor-id="step-1-obtain-source-documents">Step 1: Obtain Source Documents</h4>
+<p>Place raw budget documents in <code>data/raw/</code>:</p>
+<pre><code>data/raw/
+├── odni_nip_fy2019.html           # ODNI press release
+├── odni_nip_fy2020.html
+├── odni_mip_fy2019.pdf
+├── dod_r1_fy2024.pdf              # R-1 budget exhibit
+├── dod_r1_fy2024_rdte.xlsx        # Detailed R&amp;D tables
+├── lockheed_martin_10k_2023.html  # SEC filings
+└── ...</code></pre>
+</section>
+<section id="step-2-implement-data-loading-utilities" class="level4">
+<h4 class="anchored" data-anchor-id="step-2-implement-data-loading-utilities">Step 2: Implement Data Loading Utilities</h4>
+<p>Create extraction functions in <code>tools/data_tools.py</code>:</p>
+<pre><code>import pandas as pd
+from pathlib import Path
+
+def load_budget_accounts(fiscal_year: int, data_dir: Path) -&gt; list[dict]:
+    """
+    Load budget accounts from DoD R-1 exhibits.
+    
+    Args:
+        fiscal_year: Fiscal year to load
+        data_dir: Path to data/raw/ directory
+    
+    Returns:
+        List of budget account dictionaries
+    """
+    r1_file = data_dir / f"dod_r1_fy{fiscal_year}.xlsx"
+    
+    # Parse Excel file
+    df = pd.read_excel(r1_file, sheet_name="R-1 Line Items")
+    
+    # Extract account information
+    accounts = []
+    for _, row in df.iterrows():
+        accounts.append({
+            "account_id": row["PE_Number"],
+            "account_name": row["Program_Title"],
+            "agency_code": row["Agency"],
+            "program_description": row["Description"],
+            "budget_activity_code": row["Budget_Activity"],
+            "budget_authority": float(row["FY_Amount"]) / 1e9,  # Convert to billions
+            "fiscal_year": fiscal_year,
+        })
+    
+    return accounts
+
+
+def load_nip_mip_totals(fiscal_year: int, data_dir: Path) -&gt; dict:
+    """
+    Load disclosed NIP/MIP totals from ODNI press releases.
+    
+    Args:
+        fiscal_year: Fiscal year to load
+        data_dir: Path to data/raw/ directory
+    
+    Returns:
+        Dictionary with 'nip' and 'mip' totals in billions
+    """
+    from bs4 import BeautifulSoup
+    
+    odni_file = data_dir / f"odni_nip_fy{fiscal_year}.html"
+    
+    with open(odni_file, 'r') as f:
+        soup = BeautifulSoup(f.read(), 'html.parser')
+    
+    # Extract NIP/MIP totals using regex or DOM selectors
+    # This is highly dependent on ODNI's HTML structure
+    text = soup.get_text()
+    
+    # Example extraction (adjust for actual format)
+    import re
+    nip_match = re.search(r"NIP.*?(\d+\.?\d*)\s*billion", text, re.IGNORECASE)
+    mip_match = re.search(r"MIP.*?(\d+\.?\d*)\s*billion", text, re.IGNORECASE)
+    
+    return {
+        "nip": float(nip_match.group(1)) if nip_match else 0.0,
+        "mip": float(mip_match.group(1)) if mip_match else 0.0,
+    }</code></pre>
+</section>
+<section id="step-3-update-workflow-nodes" class="level4">
+<h4 class="anchored" data-anchor-id="step-3-update-workflow-nodes">Step 3: Update Workflow Nodes</h4>
+<p>Modify <code>workflow/nodes.py</code> to use real data:</p>
+<pre><code># In classification_node()
+from tools.data_tools import load_budget_accounts
+
+def classification_node(state: WorkflowState) -&gt; dict:
+    logger.info("=== CLASSIFICATION NODE ===")
+    
+    classified_accounts = []
+    ambiguous_accounts = []
+    
+    # Load real budget accounts instead of mock data
+    for fy in settings.fiscal_years:
+        accounts = load_budget_accounts(fy, settings.raw_data_dir)
+        
+        for account in accounts:
+            result = classification_agent.classify_account(
+                account_id=account["account_id"],
+                account_name=account["account_name"],
+                agency_code=account["agency_code"],
+                program_description=account["program_description"],
+                budget_activity_code=account.get("budget_activity_code"),
+            )
+            # ... rest of processing</code></pre>
+<pre><code># In reconciliation_node()
+from tools.data_tools import load_nip_mip_totals
+
+def reconciliation_node(state: WorkflowState) -&gt; dict:
+    logger.info("=== RECONCILIATION NODE ===")
+    
+    # Load disclosed totals instead of mock data
+    disclosed_totals = {}
+    for fy in settings.fiscal_years:
+        disclosed_totals[fy] = load_nip_mip_totals(fy, settings.raw_data_dir)
+    
+    # ... rest of processing</code></pre>
+</section>
+<section id="step-4-enable-data-acquisition-agent" class="level4">
+<h4 class="anchored" data-anchor-id="step-4-enable-data-acquisition-agent">Step 4: Enable Data Acquisition Agent</h4>
+<p>Implement actual document download in <code>data_acquisition_node</code>:</p>
+<pre><code>def data_acquisition_node(state: WorkflowState) -&gt; dict:
+    logger.info("=== DATA ACQUISITION NODE ===")
+    
+    import requests
+    from pathlib import Path
+    
+    raw_files = []
+    
+    for fy in settings.fiscal_years:
+        # Download ODNI press release
+        url = f"{settings.odni_base_url}/news/{fy}/budget-disclosure-{fy}.html"
+        response = requests.get(url)
+        
+        output_file = settings.raw_data_dir / f"odni_nip_fy{fy}.html"
+        output_file.write_text(response.text)
+        raw_files.append(str(output_file))
+        
+        logger.info(f"Downloaded ODNI data for FY{fy}")
+    
+    # Use data_acquisition_agent for structured extraction if needed
+    # ...
+    
+    return {
+        "raw_data_files": raw_files,
+        # ...
+    }</code></pre>
+<hr>
+</section>
+</section>
+</section>
+<section id="dependency-management-with-uv" class="level2">
+<h2 class="anchored" data-anchor-id="dependency-management-with-uv">Dependency Management with uv</h2>
+<section id="adding-dependencies" class="level3">
+<h3 class="anchored" data-anchor-id="adding-dependencies">Adding Dependencies</h3>
+<pre><code># Add a new dependency
+uv add pandas
+
+# Add with version constraint
+uv add "numpy&gt;=2.0,&lt;3.0"
+
+# Add a development dependency
+uv add --dev pytest
+
+# Add from requirements.txt
+uv add -r requirements.txt</code></pre>
+</section>
+<section id="removing-dependencies" class="level3">
+<h3 class="anchored" data-anchor-id="removing-dependencies">Removing Dependencies</h3>
+<pre><code>uv remove package-name</code></pre>
+</section>
+<section id="updating-dependencies" class="level3">
+<h3 class="anchored" data-anchor-id="updating-dependencies">Updating Dependencies</h3>
+<pre><code># Update all dependencies
+uv lock --upgrade
+
+# Update specific package
+uv lock --upgrade-package pandas
+
+# Sync after updating
+uv sync</code></pre>
+</section>
+<section id="checking-dependencies" class="level3">
+<h3 class="anchored" data-anchor-id="checking-dependencies">Checking Dependencies</h3>
+<pre><code># List installed packages
+uv pip list
+
+# Show dependency tree
+uv pip tree
+
+# Check for outdated packages
+uv pip list --outdated</code></pre>
+</section>
+<section id="working-with-multiple-environments" class="level3">
+<h3 class="anchored" data-anchor-id="working-with-multiple-environments">Working with Multiple Environments</h3>
+<pre><code># Create separate environment
+uv venv .venv-test
+
+# Activate specific environment
+source .venv-test/bin/activate
+
+# Sync specific environment
+uv sync --env .venv-test</code></pre>
+<hr>
+</section>
+</section>
+<section id="configuration" class="level2">
+<h2 class="anchored" data-anchor-id="configuration">Configuration</h2>
+<section id="model-configuration-configmodel_config.py" class="level3">
+<h3 class="anchored" data-anchor-id="model-configuration-configmodel_config.py">Model Configuration (<code>config/model_config.py</code>)</h3>
+<p>Defines Ollama models for each agent type:</p>
+<pre><code># Environment variable approach (recommended)
+os.environ['OPENAI_BASE_URL'] = settings.ollama_base_url
+os.environ['OPENAI_API_KEY'] = settings.ollama_api_key or 'ollama'
+
+# Model getters
+def get_classification_model() -&gt; OpenAIChatModel:
+    return OpenAIChatModel(settings.classification_model)
+
+# Configured models
+CLASSIFICATION_MODEL = "qwen2.5:72b"        # Semantic reasoning
+DATA_ACQUISITION_MODEL = "qwen2.5-coder:32b"  # Data extraction
+QA_MODEL = "glm4:9b"                       # Efficient validation
+RECONCILIATION_MODEL = "qwen2.5:72b"       # Complex accounting
+STATISTICAL_MODEL = "qwen2.5:72b"          # Statistical summary</code></pre>
+<p>All models connect to Ollama via OpenAI-compatible API at <code>http://localhost:11434/v1</code>.</p>
+</section>
+<section id="settings-configsettings.py" class="level3">
+<h3 class="anchored" data-anchor-id="settings-configsettings.py">Settings (<code>config/settings.py</code>)</h3>
+<p>Pydantic Settings with <code>.env</code> file support and automatic path creation:</p>
+<p><strong>Ollama Configuration</strong>: - <code>ollama_base_url</code>: API endpoint (default: <code>http://localhost:11434/v1</code>) - <code>ollama_api_key</code>: Optional API key</p>
+<p><strong>Model Selection</strong>: - <code>classification_model</code>: <code>qwen2.5:72b</code> - <code>data_acquisition_model</code>: <code>qwen2.5-coder:32b</code> - <code>qa_model</code>: <code>glm4:9b</code> - <code>reconciliation_model</code>: <code>qwen2.5:72b</code> - <code>statistical_model</code>: <code>qwen2.5:72b</code></p>
+<p><strong>Data Sources</strong>: - <code>odni_base_url</code>: <code>https://www.dni.gov</code> - <code>dod_comptroller_url</code>: <code>https://comptroller.defense.gov</code> - <code>omb_historical_url</code>: <code>https://www.whitehouse.gov/omb/historical-tables</code></p>
+<p><strong>Workflow Configuration</strong>: - <code>fiscal_years</code>: <code>[2019, 2020, 2021, 2022, 2023, 2024, 2025]</code> - <code>max_retries</code>: <code>3</code> - <code>timeout_seconds</code>: <code>300</code> - <code>checkpoint_db_path</code>: <code>checkpoints/workflow.db</code></p>
+<p><strong>Quality Thresholds</strong>: - <code>min_data_completeness</code>: <code>0.95</code> (95%) - <code>min_classification_confidence</code>: <code>0.70</code> (70% High+Medium) - <code>max_missing_rate</code>: <code>0.05</code> (5%)</p>
+<p><strong>Paths</strong> (auto-created on startup): - <code>raw_data_dir</code>: <code>data/raw/</code> - <code>processed_data_dir</code>: <code>data/processed/</code> - <code>outputs_dir</code>: <code>data/outputs/</code> - <code>logs_dir</code>: <code>logs/</code></p>
+<p><strong>LangSmith Integration</strong> (optional): - <code>langchain_tracing_v2</code>: <code>false</code> - <code>langchain_api_key</code>: (none) - <code>langchain_project</code>: <code>intelligence-budget-estimation</code></p>
+<hr>
+</section>
+</section>
+<section id="data-management" class="level2">
+<h2 class="anchored" data-anchor-id="data-management">Data Management</h2>
+<section id="input-data" class="level3">
+<h3 class="anchored" data-anchor-id="input-data">Input Data</h3>
+<p>Place raw budget documents in <code>data/raw/</code>: - <strong>ODNI</strong>: Intelligence budget disclosures (HTML/PDF) - <strong>DoD</strong>: R-1 budget exhibits (Excel/CSV/PDF) - <strong>SEC</strong>: 10-K filings from defense contractors (HTML/PDF) - <strong>OMB</strong>: Historical tables with GDP deflators (Excel)</p>
+</section>
+<section id="processed-data" class="level3">
+<h3 class="anchored" data-anchor-id="processed-data">Processed Data</h3>
+<p>Cleaned datasets saved to <code>data/processed/</code>: - Extracted budget accounts CSV - Classified accounts with confidence scores - Deduplication logs - Inflation-adjusted time series</p>
+</section>
+<section id="output-reports" class="level3">
+<h3 class="anchored" data-anchor-id="output-reports">Output Reports</h3>
+<p>Final analyses exported to <code>data/outputs/</code>: - <code>black_budget_estimates_fy2019_2025.json</code>: Main output - Residual estimates by fiscal year - Confidence intervals (85%-115%) - Regression model parameters and diagnostics - Quality gates pass/fail status - Reconciliation tables by fiscal year - Classification summaries with tier breakdowns - Diagnostic plots (if visualization added)</p>
+<hr>
+</section>
+</section>
+<section id="workflow-execution-example" class="level2">
+<h2 class="anchored" data-anchor-id="workflow-execution-example">Workflow Execution Example</h2>
+<pre><code>2025-11-05 19:05:50 | INFO | ================================================================================
+2025-11-05 19:05:50 | INFO | INTELLIGENCE BUDGET ESTIMATION - TOP-DOWN RECONCILIATION
+2025-11-05 19:05:50 | INFO | ================================================================================
+2025-11-05 19:05:50 | INFO | Thread ID: run_a3f72c81
+
+2025-11-05 19:05:50 | INFO | === DATA ACQUISITION NODE ===
+2025-11-05 19:05:56 | INFO | Stage: data_acquisition_complete | Progress: 15.0%
+2025-11-05 19:05:56 | INFO | Quality Gate: PASS
+
+2025-11-05 19:05:56 | INFO | === CLASSIFICATION NODE ===
+2025-11-05 19:09:28 | INFO | Classified 2 accounts
+2025-11-05 19:09:28 | INFO | High: 50.0% | Medium: 50.0% | Low: 0.0% | Ambiguous: 0.0%
+2025-11-05 19:09:28 | INFO | Stage: classification_complete | Progress: 40.0%
+2025-11-05 19:09:28 | INFO | Quality Gate: PASS
+
+2025-11-05 19:09:28 | INFO | === RECONCILIATION NODE ===
+2025-11-05 19:11:41 | INFO | FY2024: NIP=$72.4B + MIP=$29.3B | Identified=$1.0B (deduplicated) | Residual=$100.7B
+2025-11-05 19:11:41 | INFO | Coverage Ratio: 1.0%
+2025-11-05 19:11:41 | INFO | Stage: reconciliation_complete | Progress: 65.0%
+2025-11-05 19:11:41 | INFO | Quality Gate: PASS
+
+2025-11-05 19:11:41 | INFO | === STATISTICAL MODELING NODE ===
+2025-11-05 19:11:45 | INFO | OLS Model: R²=0.81 | MAPE=11.7% | DW=1.88
+2025-11-05 19:11:45 | INFO | Stage: statistical_modeling_complete | Progress: 85.0%
+2025-11-05 19:11:45 | INFO | Quality Gate: PASS
+
+2025-11-05 19:11:45 | INFO | === FINAL REPORT NODE ===
+2025-11-05 19:11:45 | INFO | Saved: data/outputs/black_budget_estimates_fy2019_2025.json
+2025-11-05 19:11:45 | INFO | Final Stage: complete | Progress: 100.0%
+2025-11-05 19:11:45 | INFO | Exiting successfully</code></pre>
+<p><strong>Timing</strong> (M1 Max 64GB with mock data): - Data Acquisition: 6 seconds - Classification: 3.5 minutes (2 accounts × ~1 min each) - Reconciliation: 2 minutes - Statistical Modeling: 4 seconds - <strong>Total</strong>: ~6 minutes</p>
+<hr>
+</section>
+<section id="advanced-usage" class="level2">
+<h2 class="anchored" data-anchor-id="advanced-usage">Advanced Usage</h2>
+<section id="custom-model-assignment" class="level3">
+<h3 class="anchored" data-anchor-id="custom-model-assignment">Custom Model Assignment</h3>
+<p>Edit <code>config/settings.py</code> or set environment variables:</p>
+<pre><code># Use different models
+export CLASSIFICATION_MODEL="llama3.1:70b"
+export DATA_ACQUISITION_MODEL="mistral:latest"
+export QA_MODEL="phi3:mini"
+
+# Or in .env file
+CLASSIFICATION_MODEL=llama3.1:70b
+DATA_ACQUISITION_MODEL=mistral:latest
+QA_MODEL=phi3:mini</code></pre>
+</section>
+<section id="resume-interrupted-workflow" class="level3">
+<h3 class="anchored" data-anchor-id="resume-interrupted-workflow">Resume Interrupted Workflow</h3>
+<p>LangGraph checkpointing allows resuming from last completed node:</p>
+<pre><code># In scripts/run_workflow.py, use same thread_id
+thread_id = "run_a3f72c81"  # From previous run
+
+# Workflow automatically resumes from checkpoint
+app = await create_intelligence_workflow()
+config = {"configurable": {"thread_id": thread_id}}
+final_state = await app.ainvoke(initial_state, config=config)</code></pre>
+<p>The workflow will skip completed nodes and resume from where it left off.</p>
+</section>
+<section id="human-in-the-loop-review" class="level3">
+<h3 class="anchored" data-anchor-id="human-in-the-loop-review">Human-in-the-Loop Review</h3>
+<p>Ambiguous classifications are flagged in <code>state["ambiguous_accounts"]</code>:</p>
+<pre><code># After classification node completes
+for account in final_state["ambiguous_accounts"]:
+    print(f"Review {account.account_id}: {account.justification}")
+    human_decision = input("Classify as intelligence? (Y/N/U): ")
+    
+    # Update state
+    final_state["human_decisions"][account.account_id] = human_decision
+    
+    # Re-run reconciliation with human decisions
+    # ...</code></pre>
+</section>
+<section id="langsmith-tracing" class="level3">
+<h3 class="anchored" data-anchor-id="langsmith-tracing">LangSmith Tracing</h3>
+<p>Enable observability with LangSmith for debugging and monitoring:</p>
+<pre><code># Set environment variables
+export LANGCHAIN_TRACING_V2=true
+export LANGCHAIN_API_KEY=your_api_key
+export LANGCHAIN_PROJECT=intelligence-budget-estimation
+
+# Or in .env
+LANGCHAIN_TRACING_V2=true
+LANGCHAIN_API_KEY=your_api_key
+LANGCHAIN_PROJECT=intelligence-budget-estimation</code></pre>
+<p>View traces at https://smith.langchain.com/</p>
+</section>
+<section id="batch-processing-multiple-threads" class="level3">
+<h3 class="anchored" data-anchor-id="batch-processing-multiple-threads">Batch Processing Multiple Threads</h3>
+<p>Run multiple workflows in parallel:</p>
+<pre><code>import asyncio
+from workflow.graph import create_intelligence_workflow
+
+async def run_multiple_workflows():
+    app = await create_intelligence_workflow()
+    
+    tasks = []
+    for i in range(5):
+        thread_id = f"run_batch_{i}"
+        config = {"configurable": {"thread_id": thread_id}}
+        task = app.ainvoke(initial_state, config=config)
+        tasks.append(task)
+    
+    results = await asyncio.gather(*tasks)
+    return results
+
+# Run
+results = asyncio.run(run_multiple_workflows())</code></pre>
+<hr>
+</section>
+</section>
+<section id="known-issues" class="level2">
+<h2 class="anchored" data-anchor-id="known-issues">Known Issues</h2>
+<section id="workflow-exit-behavior" class="level3">
+<h3 class="anchored" data-anchor-id="workflow-exit-behavior">1. Workflow Exit Behavior</h3>
+<p><strong>Issue</strong>: The workflow completes successfully but doesn’t exit automatically - requires <code>Ctrl+C</code> to terminate.</p>
+<p><strong>Cause</strong>: The SQLite checkpoint database connection isn’t being closed properly after workflow completion.</p>
+<p><strong>Workaround</strong>: Press <code>Ctrl+C</code> once after seeing “Exiting successfully” message.</p>
+<p><strong>Permanent Fix</strong>: Update <code>workflow/graph.py</code> and <code>scripts/run_workflow.py</code>:</p>
+<pre><code># In workflow/graph.py - store connection
+async def create_intelligence_workflow():
+    # ... existing code ...
+    conn = await aiosqlite.connect(str(settings.checkpoint_db_path))
+    checkpointer = AsyncSqliteSaver(conn=conn)
+    app = workflow.compile(checkpointer=checkpointer)
+    
+    # Store connection for cleanup
+    app._db_conn = conn
+    
+    return app</code></pre>
+<pre><code># In scripts/run_workflow.py - close connection
+async def run_intelligence_estimation():
+    app = await create_intelligence_workflow()
+    # ... existing code ...
+    
+    try:
+        final_state = await app.ainvoke(initial_state, config=config)
+        return final_state
+    finally:
+        # Close database connection
+        if hasattr(app, '_db_conn'):
+            await app._db_conn.close()
+            logger.debug("Database connection closed")</code></pre>
+</section>
+<section id="model-response-language" class="level3">
+<h3 class="anchored" data-anchor-id="model-response-language">2. Model Response Language</h3>
+<p><strong>Issue</strong>: Sometimes models respond in Chinese despite English instructions.</p>
+<p><strong>Cause</strong>: Qwen models are trained on multilingual data and may default to Chinese for certain input patterns.</p>
+<p><strong>Current Mitigation</strong>: System includes explicit “RESPOND IN ENGLISH” instructions in all prompts.</p>
+<p><strong>Alternative Solutions</strong>: - Use different models (Llama 3.1, Mistral, etc.) - Add language detection and retry logic - Use English-only models like GPT-4 via API</p>
+</section>
+<section id="structured-output-validation-errors" class="level3">
+<h3 class="anchored" data-anchor-id="structured-output-validation-errors">3. Structured Output Validation Errors</h3>
+<p><strong>Issue</strong>: Occasional Pydantic validation errors when models return incorrect JSON types (e.g., boolean instead of string in list fields).</p>
+<p><strong>Examples</strong>:</p>
+<pre><code># Model returns
+{"quality_flags": [false]}  # boolean
+
+# Expected
+{"quality_flags": ["No quality issues"]}  # string</code></pre>
+<p><strong>Current Mitigation</strong>: - Detailed type specifications in prompts - Explicit examples of correct format - Clear error messages with field requirements</p>
+<p><strong>Solution</strong>: Most validation errors are self-documenting. Check logs for specific field issues and adjust model instructions if patterns emerge.</p>
+</section>
+<section id="memory-usage-with-large-models" class="level3">
+<h3 class="anchored" data-anchor-id="memory-usage-with-large-models">4. Memory Usage with Large Models</h3>
+<p><strong>Issue</strong>: Running qwen2.5:72b requires ~45GB RAM. May cause swapping on systems with &lt;64GB.</p>
+<p><strong>Solutions</strong>: - Use smaller models (32B or 7B variants) - Enable GPU offloading in Ollama - Process in batches with model unloading between runs</p>
+<hr>
+</section>
+</section>
+<section id="troubleshooting" class="level2">
+<h2 class="anchored" data-anchor-id="troubleshooting">Troubleshooting</h2>
+<section id="ollama-connection-error" class="level3">
+<h3 class="anchored" data-anchor-id="ollama-connection-error">Ollama Connection Error</h3>
+<pre><code>Error: Could not connect to Ollama at http://localhost:11434</code></pre>
+<p><strong>Solutions</strong>: 1. Ensure Ollama is running: <code>ollama serve &amp;</code> 2. Check if port 11434 is in use: <code>lsof -i :11434</code> 3. Verify <code>ollama_base_url</code> in <code>.env</code> or <code>config/settings.py</code> 4. Test connection: <code>curl http://localhost:11434/api/tags</code></p>
+</section>
+<section id="model-not-found" class="level3">
+<h3 class="anchored" data-anchor-id="model-not-found">Model Not Found</h3>
+<pre><code>Error: model 'qwen2.5:72b' not found</code></pre>
+<p><strong>Solutions</strong>: 1. Download required models: <code>ollama pull qwen2.5:72b</code> 2. Check available models: <code>ollama list</code> 3. Verify model name spelling in <code>config/settings.py</code></p>
+</section>
+<section id="out-of-memory" class="level3">
+<h3 class="anchored" data-anchor-id="out-of-memory">Out of Memory</h3>
+<pre><code>Error: failed to allocate memory</code></pre>
+<p><strong>Solutions</strong>: 1. <strong>Use smaller models</strong>: <code>export CLASSIFICATION_MODEL="qwen2.5:32b"    export RECONCILIATION_MODEL="qwen2.5:32b"</code></p>
+<ol start="2" type="1">
+<li><p><strong>Enable GPU offloading</strong> (if GPU available):</p>
+<pre><code># In Ollama configuration
+OLLAMA_GPU_LAYERS=40</code></pre></li>
+<li><p><strong>Process in batches</strong>: Modify classification node to process accounts in smaller chunks</p></li>
+</ol>
+</section>
+<section id="checkpoint-database-locked" class="level3">
+<h3 class="anchored" data-anchor-id="checkpoint-database-locked">Checkpoint Database Locked</h3>
+<pre><code>Error: database is locked</code></pre>
+<p><strong>Solutions</strong>: 1. Close other workflow instances using the same checkpoint database 2. Delete checkpoint and start fresh: <code>rm checkpoints/workflow.db</code> 3. Use different thread IDs for parallel runs</p>
+</section>
+<section id="quality-gate-failure" class="level3">
+<h3 class="anchored" data-anchor-id="quality-gate-failure">Quality Gate Failure</h3>
+<pre><code>Quality Gate: FAIL - Completeness 87% below threshold 95%</code></pre>
+<p><strong>Solutions</strong>: 1. Check specific validation issues in logs 2. Adjust thresholds in <code>config/settings.py</code>: <code>min_data_completeness = 0.85  # Lower threshold</code> 3. Improve input data quality 4. Verify data completeness calculation logic</p>
+</section>
+<section id="uv-command-not-found" class="level3">
+<h3 class="anchored" data-anchor-id="uv-command-not-found">uv Command Not Found</h3>
+<pre><code>bash: uv: command not found</code></pre>
+<p><strong>Solutions</strong>: 1. Reinstall uv: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code> 2. Add to PATH: <code>source $HOME/.cargo/env</code> Or add to <code>.bashrc</code> / <code>.zshrc</code>: <code>export PATH="$HOME/.cargo/bin:$PATH"</code> 3. Restart terminal</p>
+</section>
+<section id="import-errors-after-adding-dependencies" class="level3">
+<h3 class="anchored" data-anchor-id="import-errors-after-adding-dependencies">Import Errors After Adding Dependencies</h3>
+<pre><code>ModuleNotFoundError: No module named 'new_package'</code></pre>
+<p><strong>Solutions</strong>: 1. Run <code>uv sync</code> to install dependencies 2. Ensure you’re using <code>uv run</code> or have activated <code>.venv</code>: <code>source .venv/bin/activate</code> 3. Check <code>uv.lock</code> for dependency conflicts 4. Try removing and re-adding: <code>uv remove pkg &amp;&amp; uv add pkg</code></p>
+</section>
+<section id="pydantic-validation-errors" class="level3">
+<h3 class="anchored" data-anchor-id="pydantic-validation-errors">Pydantic Validation Errors</h3>
+<pre><code>1 validation error for QualityReport
+completeness_pct
+  Input should be a valid number [type=float_type]</code></pre>
+<p><strong>Solutions</strong>: 1. Check raw model response in logs (logged at WARNING level) 2. Model may need clearer instructions - add explicit examples 3. Verify Pydantic model field types match expected data 4. Consider making field optional with default value</p>
+</section>
+<section id="slow-inference-speed" class="level3">
+<h3 class="anchored" data-anchor-id="slow-inference-speed">Slow Inference Speed</h3>
+<p><strong>Issue</strong>: Classification takes &gt;5 minutes per account.</p>
+<p><strong>Solutions</strong>: 1. <strong>Check system resources</strong>: <code>top    # or    htop</code> Ensure Ollama is using available CPU/GPU</p>
+<ol start="2" type="1">
+<li><p><strong>Use faster models</strong>:</p>
+<pre><code>export CLASSIFICATION_MODEL="glm4:9b"  # Much faster</code></pre></li>
+<li><p><strong>Enable GPU acceleration</strong> (if available): Check Ollama GPU usage: <code>ollama ps</code></p></li>
+<li><p><strong>Batch processing</strong>: Modify nodes to process multiple accounts per LLM call</p></li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="performance-notes" class="level2">
+<h2 class="anchored" data-anchor-id="performance-notes">Performance Notes</h2>
+<section id="model-inference-speed" class="level3">
+<h3 class="anchored" data-anchor-id="model-inference-speed">Model Inference Speed</h3>
+<p><strong>On M1 Max 64GB</strong>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 15%">
+<col style="width: 18%">
+<col style="width: 21%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Size</th>
+<th>Speed</th>
+<th>Memory</th>
+<th>Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>qwen2.5:72b</td>
+<td>40GB</td>
+<td>3-5 t/s</td>
+<td>~45GB</td>
+<td>Classification, Reconciliation, Stat</td>
+</tr>
+<tr class="even">
+<td>qwen2.5-coder:32b</td>
+<td>21GB</td>
+<td>8-10 t/s</td>
+<td>~20GB</td>
+<td>Data Extraction</td>
+</tr>
+<tr class="odd">
+<td>glm4:9b</td>
+<td>6GB</td>
+<td>15-20 t/s</td>
+<td>~6GB</td>
+<td>Quality Assurance</td>
+</tr>
+</tbody>
+</table>
+<p><strong>On Intel Xeon (CPU-only)</strong>: - 72B model: 0.5-1 t/s (very slow) - 32B model: 2-3 t/s (usable) - 9B model: 5-8 t/s (good)</p>
+</section>
+<section id="workflow-duration" class="level3">
+<h3 class="anchored" data-anchor-id="workflow-duration">Workflow Duration</h3>
+<p><strong>With mock data</strong> (2 accounts): - Data Acquisition: 6 seconds - Classification: 3.5 minutes - Reconciliation: 2 minutes - Statistical Modeling: 4 seconds - <strong>Total</strong>: ~6 minutes</p>
+<p><strong>With real data</strong> (estimated, 10,000 accounts): - Data Acquisition: 5 minutes (download + parse) - Classification: 20-30 minutes (parallel batching recommended) - Reconciliation: 10 minutes - Statistical Modeling: 1 minute - <strong>Total</strong>: ~35-45 minutes</p>
+<p><strong>Optimization Strategies</strong>: 1. <strong>Parallel classification</strong>: Process accounts in batches of 100 2. <strong>Caching</strong>: Store classification results to avoid re-processing 3. <strong>Selective processing</strong>: Only classify high-value accounts (&gt;$100M) 4. <strong>Model switching</strong>: Use 9B model for simple cases, 72B for ambiguous</p>
+</section>
+<section id="memory-usage" class="level3">
+<h3 class="anchored" data-anchor-id="memory-usage">Memory Usage</h3>
+<p><strong>Peak Memory by Workflow Stage</strong>: - Data Acquisition: ~2GB (parsing documents) - Classification: ~50GB (72B model + workflow state) - Reconciliation: ~50GB (72B model) - Statistical Modeling: ~50GB (72B model) or ~4GB (CPU-only statsmodels)</p>
+<p><strong>Disk Usage</strong>: - Models: ~70GB (<code>ollama list</code> to check) - Checkpoint database: ~10MB per workflow run - Logs: ~1MB per run (with rotation) - Data: Varies (raw R-1 exhibits can be 100-500MB each)</p>
+<hr>
+</section>
+</section>
+<section id="future-enhancements" class="level2">
+<h2 class="anchored" data-anchor-id="future-enhancements">Future Enhancements</h2>
+<section id="near-term-ready-for-implementation" class="level3">
+<h3 class="anchored" data-anchor-id="near-term-ready-for-implementation">Near-Term (Ready for Implementation)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>Real data integration</strong>: ODNI, DoD, SEC sources with automated downloads</label></li>
+<li><label><input type="checkbox"><strong>Web scraping tools</strong>: Automated data acquisition from government sites</label></li>
+<li><label><input type="checkbox"><strong>Batch processing</strong>: Parallel account classification (10-100x speedup)</label></li>
+<li><label><input type="checkbox"><strong>Caching layer</strong>: Redis/SQLite cache for classification results</label></li>
+<li><label><input type="checkbox"><strong>Database cleanup fix</strong>: Auto-close SQLite connection after workflow</label></li>
+</ul>
+</section>
+<section id="medium-term-requires-development" class="level3">
+<h3 class="anchored" data-anchor-id="medium-term-requires-development">Medium-Term (Requires Development)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>Interactive dashboard</strong>: Streamlit/Gradio UI for results visualization</label></li>
+<li><label><input type="checkbox"><strong>Sensitivity analysis</strong>: Monte Carlo simulation for uncertainty quantification</label></li>
+<li><label><input type="checkbox"><strong>Historical trend analysis</strong>: Multi-year comparative analysis</label></li>
+<li><label><input type="checkbox"><strong>Human-in-the-loop UI</strong>: Web interface for ambiguous account review</label></li>
+<li><label><input type="checkbox"><strong>Export formats</strong>: Excel, PDF reports with charts</label></li>
+<li><label><input type="checkbox"><strong>API endpoints</strong>: REST API for programmatic access</label></li>
+</ul>
+</section>
+<section id="long-term-research-extension" class="level3">
+<h3 class="anchored" data-anchor-id="long-term-research-extension">Long-Term (Research &amp; Extension)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>Alternative model support</strong>: Llama, Mistral, Claude via API</label></li>
+<li><label><input type="checkbox"><strong>Fine-tuned classifier</strong>: Train specialized model on historical budget data</label></li>
+<li><label><input type="checkbox"><strong>Causal inference</strong>: Bayesian structural time series for trend decomposition</label></li>
+<li><label><input type="checkbox"><strong>Multi-modal analysis</strong>: Process budget charts, diagrams, maps</label></li>
+<li><label><input type="checkbox"><strong>Automated FOIA integration</strong>: Track and incorporate newly released documents</label></li>
+<li><label><input type="checkbox"><strong>Policy impact analysis</strong>: Estimate effects of budget changes on programs</label></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="contributing" class="level2">
+<h2 class="anchored" data-anchor-id="contributing">Contributing</h2>
+<section id="adding-new-agents" class="level3">
+<h3 class="anchored" data-anchor-id="adding-new-agents">Adding New Agents</h3>
+<ol type="1">
+<li><strong>Create agent class</strong> extending <code>BaseIntelligenceAgent</code> in <code>agents/</code>:</li>
+</ol>
+<pre><code># agents/my_new_agent.py
+from pydantic import BaseModel, Field
+from agents.base_agent import BaseIntelligenceAgent
+from config.model_config import get_classification_model
+
+class MyAgentOutput(BaseModel):
+    result: str = Field(description="Agent output")
+    confidence: float
+
+MY_AGENT_INSTRUCTIONS = """
+You are a specialized agent that...
+"""
+
+class MyNewAgent(BaseIntelligenceAgent):
+    def __init__(self):
+        super().__init__(
+            model=get_classification_model(),
+            agent_name="My New Agent",
+            instructions=MY_AGENT_INSTRUCTIONS,
+            output_type=MyAgentOutput,
+            max_retries=3,
+        )
+    
+    def process(self, input_data: dict) -&gt; MyAgentOutput:
+        prompt = f"Process this data: {input_data}"
+        result = self.run(prompt)
+        return result.data
+
+# Global instance
+my_new_agent = MyNewAgent()</code></pre>
+<ol start="2" type="1">
+<li><strong>Add node function</strong> in <code>workflow/nodes.py</code>:</li>
+</ol>
+<pre><code>def my_new_node(state: WorkflowState) -&gt; dict:
+    logger.info("=== MY NEW NODE ===")
+    
+    # Call agent
+    result = my_new_agent.process(state["some_input"])
+    
+    # Run QA
+    qa_result = quality_assurance_agent.validate_stage(
+        stage_name="My New Stage",
+        data_summary={"result": result.result},
+        quality_thresholds={"min_confidence": 0.7},
+    )
+    
+    return {
+        "current_stage": "my_new_stage_complete",
+        "my_new_output": result,
+        "quality_gates_passed": {
+            **state.get("quality_gates_passed", {}),
+            "my_new_stage": qa_result.proceed_to_next_stage,
+        },
+    }</code></pre>
+<ol start="3" type="1">
+<li><strong>Register node and edge</strong> in <code>workflow/graph.py</code>:</li>
+</ol>
+<pre><code># Add node
+workflow.add_node("my_new_stage", nodes.my_new_node)
+
+# Add edges
+workflow.add_edge("classification", "my_new_stage")
+workflow.add_edge("my_new_stage", "reconciliation")</code></pre>
+<ol start="4" type="1">
+<li><strong>Add unit tests</strong> to <code>scripts/test_agents.py</code>:</li>
+</ol>
+<pre><code>def test_my_new_agent():
+    result = my_new_agent.process({"test": "data"})
+    assert isinstance(result, MyAgentOutput)
+    assert result.confidence &gt; 0.5</code></pre>
+</section>
+<section id="code-quality" class="level3">
+<h3 class="anchored" data-anchor-id="code-quality">Code Quality</h3>
+<pre><code># Run linter
+uv run ruff check .
+
+# Auto-fix issues
+uv run ruff check --fix .
+
+# Format code
+uv run ruff format .
+
+# Type checking
+uv run mypy agents/ workflow/ config/</code></pre>
+</section>
+<section id="pull-request-guidelines" class="level3">
+<h3 class="anchored" data-anchor-id="pull-request-guidelines">Pull Request Guidelines</h3>
+<ol type="1">
+<li><strong>Branch naming</strong>: <code>feature/my-feature</code> or <code>fix/issue-description</code></li>
+<li><strong>Commit messages</strong>: Follow conventional commits (feat, fix, docs, etc.)</li>
+<li><strong>Tests</strong>: Add tests for new features</li>
+</ol>
+</section>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
